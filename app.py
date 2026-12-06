@@ -358,8 +358,8 @@ def api_actualizar():
     # tracebacks and server paths that must not reach the browser.
     try:
         result = subprocess.run(
-            # The script must not freeze Seguimiento itself: done here once, after retraining.
-            [sys.executable, "actualizar_db.py", "--sin-seguimiento"],
+            # The script must not retrain or freeze Seguimiento itself: done here once, in this process.
+            [sys.executable, "actualizar_db.py", "--sin-seguimiento", "--sin-reentrenar"],
             capture_output=True, text=True, timeout=60,
         )
     except subprocess.TimeoutExpired:

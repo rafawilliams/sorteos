@@ -115,6 +115,8 @@ class TestActualizarSeguimiento:
         assert r.get_json()["seguimiento_registrado"] == ["dominical"]
         # The script must not register on its own: the endpoint does it once, after retraining.
         assert "--sin-seguimiento" in client.script_calls[0][0]
+        # Nor retrain: the endpoint retrains once; the script would train the model twice.
+        assert "--sin-reentrenar" in client.script_calls[0][0]
 
     def test_registration_failure_does_not_break_the_update(self, client, monkeypatch, caplog):
         def boom():
