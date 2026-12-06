@@ -85,6 +85,7 @@ class TestMainSeguimiento:
         llamadas = []
         monkeypatch.setattr(actualizar_db, "actualizar", lambda desde=None: insertados)
         monkeypatch.setattr(actualizar_db, "registrar_seguimiento", lambda: llamadas.append(1) or ["dominical"])
+        monkeypatch.setattr(actualizar_db, "reentrenar_modelo", lambda: True)
         actualizar_db.main(argv)
         return llamadas
 
@@ -103,5 +104,37 @@ class TestMainSeguimiento:
         def boom():
             raise RuntimeError("boom")
         monkeypatch.setattr(actualizar_db, "registrar_seguimiento", boom)
+        monkeypatch.setattr(actualizar_db, "reentrenar_modelo", lambda: True)
         actualizar_db.main([])                       # no exception, exit code stays 0
         assert "seguimiento" in capsys.readouterr().out.lower()
+
+
+class TestMainReentrena:
+    """`python actualizar_db.py` retrains the ML model after inserting new draws, before Seguimiento."""
+
+    def _run(self, monkeypatch, argv, insertados, falla=False):
+        import actualizar_db
+        orden = []
+        monkeypatch.setattr(actualizar_db, "actualizar", lambda desde=None: insertados)
+        def reent():
+            orden.append("modelo")
+            if falla:
+                raise RuntimeError("boom")
+            return True
+        monkeypatch.setattr(actualizar_db, "reentrenar_modelo", reent)
+        monkeypatch.setattr(actualizar_db, "registrar_seguimiento", lambda: orden.append("seguimiento") or [])
+        actualizar_db.main(argv)
+        return orden
+
+    def test_retrains_then_freezes(self, monkeypatch):
+        assert self._run(monkeypatch, [], 2) == ["modelo", "seguimiento"]
+
+    def test_skips_without_new_draws(self, monkeypatch):
+        assert self._run(monkeypatch, [], 0) == []
+
+    def test_flag_skips_retrain_only(self, monkeypatch):
+        assert self._run(monkeypatch, ["--sin-reentrenar"], 2) == ["seguimiento"]
+
+    def test_retrain_failure_does_not_fail_the_sync(self, monkeypatch, capsys):
+        assert self._run(monkeypatch, [], 1, falla=True) == ["modelo", "seguimiento"]
+        assert "no se pudo reentrenar" in capsys.readouterr().out.lower()

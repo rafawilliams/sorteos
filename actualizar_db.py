@@ -2,7 +2,7 @@
 Actualizar base de datos con sorteos desde la API.
 Consulta los meses desde el último sorteo guardado hasta hoy e inserta solo los que no existen.
 
-Uso:  python actualizar_db.py [--desde YYYY-MM]
+Uso:  python actualizar_db.py [--desde YYYY-MM] [--sin-reentrenar] [--sin-seguimiento]
 """
 
 import requests
@@ -203,6 +203,14 @@ def actualizar(desde=None):
     return insertados
 
 
+def reentrenar_modelo():
+    """Retrain the ML model with the draws now in the DB and save it (models/predictor.joblib)."""
+    import app  # heavy (loads the ML model): only when there is something to retrain
+    app.predictor.update(app._filter_recent(app.get_sorteos()))
+    app._cache_clear()
+    return app.predictor.trained
+
+
 def registrar_seguimiento():
     """Compute stats so Seguimiento freezes the recommendations for each category's next draw."""
     import app  # heavy (loads the ML model): only when there is something to freeze
@@ -218,8 +226,16 @@ def main(argv=None):
     parser.add_argument("--desde", help="Mes inicial YYYY-MM (por defecto: el del último sorteo guardado)")
     parser.add_argument("--sin-seguimiento", action="store_true",
                         help="No congelar las recomendaciones de Seguimiento tras sincronizar")
+    parser.add_argument("--sin-reentrenar", action="store_true",
+                        help="No reentrenar el modelo ML tras sincronizar")
     args = parser.parse_args(argv)
     insertados = actualizar(datetime.strptime(args.desde, "%Y-%m").date() if args.desde else None)
+    if insertados and not args.sin_reentrenar:
+        print("\nModelo ML: reentrenando con los sorteos nuevos (puede tardar ~1 min)...")
+        try:
+            print("Modelo ML: reentrenado." if reentrenar_modelo() else "Modelo ML: no se reentrenó (pocos datos).")
+        except Exception as e:  # the sync itself already succeeded
+            print(f"Modelo ML: no se pudo reentrenar ({type(e).__name__}).")
     if insertados and not args.sin_seguimiento:
         print("\nSeguimiento: congelando las recomendaciones para los próximos sorteos...")
         try:
