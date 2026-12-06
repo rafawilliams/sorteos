@@ -30,7 +30,7 @@ N_TERMINACIONES = 10
 VENTANA_PESO = 20          # recent compared draws used for the weight
 MINIMO_PESO = 10           # below this, 50/50
 DIAS_CATEGORIA_ACTIVA = 365
-SORTEOS_FORMATO = 10       # recent draws of a category that decide if it has 4-digit prizes
+SORTEOS_FORMATO = 10       # recent draws of a category that decide the digits of its numbers (4 or 5)
 
 
 class Prediccion(Base):
@@ -61,8 +61,13 @@ INDICE_UNICO = Index("uq_predicciones_registro", Prediccion.categoria, Prediccio
 # Pure functions
 # ---------------------------------------------------------------------------
 
+def _premios_de(sorteo, cifras):
+    """Prizes of the draw with exactly `cifras` digits (4 for the usual draws, 5 for extraordinario)."""
+    return [sorteo[p] for p in PREMIOS if len(sorteo.get(p) or "") == cifras]
+
+
 def _premios_4(sorteo):
-    return [sorteo[p] for p in PREMIOS if len(sorteo.get(p) or "") == 4]
+    return _premios_de(sorteo, 4)
 
 
 def _terminaciones_premios(sorteo):
@@ -70,8 +75,8 @@ def _terminaciones_premios(sorteo):
 
 
 def digitos_en_posicion(numero, premio):
-    """Digits of `numero` equal to `premio` in the same position (4-digit only, else 0)."""
-    if len(numero) != 4 or len(premio) != 4:
+    """Digits of `numero` equal to `premio` in the same position (same length only, else 0)."""
+    if len(numero) != len(premio):
         return 0
     return sum(a == b for a, b in zip(numero, premio))
 
@@ -79,15 +84,18 @@ def digitos_en_posicion(numero, premio):
 def comparar(numeros, terminaciones, sorteo):
     """Metrics of one method's frozen recommendation against a real draw.
 
-    Without a 4-digit prize (extraordinario: 5 digits) the number metrics do not apply: None."""
-    p4 = _premios_4(sorteo)
+    The numbers are compared with the prizes of their own length (4 digits; 5 for extraordinario). With
+    no prize of that length (e.g. old 4-digit numbers against an extraordinario draw) the number
+    metrics do not apply: None."""
+    cifras = len(numeros[0]) if numeros else 4
+    pn = _premios_de(sorteo, cifras)
     ends = _terminaciones_premios(sorteo)
-    digitos = [digitos_en_posicion(n, p) for n in numeros for p in p4]
+    digitos = [digitos_en_posicion(n, p) for n in numeros for p in pn]
     acertadas = [t for t in terminaciones if t in ends]
     return {
-        "exactos": sum(n in p4 for n in numeros) if p4 else None,
-        "numeros_acertados": [n for n in numeros if n in p4],
-        "terminacion_numeros": sum(n[-2:] in ends for n in numeros) if p4 else None,
+        "exactos": sum(n in pn for n in numeros) if pn else None,
+        "numeros_acertados": [n for n in numeros if n in pn],
+        "terminacion_numeros": sum(n[-2:] in ends for n in numeros) if pn else None,
         "digitos_media": sum(digitos) / len(digitos) if digitos else None,
         "terminaciones_aciertos": len(acertadas),
         "terminaciones_acertadas": acertadas,
@@ -95,14 +103,14 @@ def comparar(numeros, terminaciones, sorteo):
     }
 
 
-def azar(sorteo, n_numeros=N_NUMEROS, n_terminaciones=N_TERMINACIONES):
-    """Expected value of each metric for uniformly random picks against this draw."""
-    k = len(_premios_4(sorteo))
+def azar(sorteo, n_numeros=N_NUMEROS, n_terminaciones=N_TERMINACIONES, cifras=4):
+    """Expected value of each metric for uniformly random picks of `cifras` digits against this draw."""
+    k = len(_premios_de(sorteo, cifras))
     d = len(_terminaciones_premios(sorteo))
     return {
-        "exactos": n_numeros * k / 10000,
+        "exactos": n_numeros * k / 10 ** cifras,
         "terminacion_numeros": n_numeros * d / 100,
-        "digitos_media": 0.4 if k else None,
+        "digitos_media": cifras / 10 if k else None,
         "terminaciones_aciertos": n_terminaciones * d / 100,
         "alguna_terminacion": 1 - comb(100 - d, n_terminaciones) / comb(100, n_terminaciones),
     }
@@ -148,10 +156,19 @@ def _ensure_table(session):
                     "(¿filas duplicadas?)", exc_info=True)
 
 
-def _tiene_cuatro_cifras(cat_sorteos):
-    """Whether the category's recent draws have any 4-digit prize (extraordinario does not)."""
+def cifras_categoria(cat_sorteos):
+    """Digits of the numbers worth recommending for a category: 4 if its recent draws have any 4-digit
+    prize, else 5 if they have 5-digit prizes (extraordinario), else None (nothing to recommend)."""
     recientes = sorted(cat_sorteos, key=lambda s: (s["fecha"], int(s["id"])))[-SORTEOS_FORMATO:]
-    return any(_premios_4(s) for s in recientes)
+    for cifras in (4, 5):
+        if any(_premios_de(s, cifras) for s in recientes):
+            return cifras
+    return None
+
+
+def _cifras_registro(metodos):
+    """Digits of the numbers a record froze (4 if it froze none: the old default)."""
+    return next((len(n) for r in metodos.values() for n in r.lista_numeros()), 4)
 
 
 def objetivo(registro, sorteos_cat):
@@ -193,14 +210,18 @@ def _evaluar(grupos, sorteos):
             base["metodos"] = {m: {"numeros": r.lista_numeros(), "terminaciones": r.lista_terminaciones()}
                                for m, r in metodos.items()}
             # Which draw it waits for (the first after this one) and whether its numbers can ever
-            # hit (decided by the category, so old records with 4-digit numbers for extraordinario
-            # are shown as not applicable).
+            # hit (decided by the category). Numbers of another length than the category's prizes
+            # (old 4-digit ones frozen for extraordinario) can't hit: they are not shown.
+            cifras = cifras_categoria(cats.get(cat, []))
             base["ultima_fecha"] = ultima_fecha.isoformat()
-            base["numeros_aplican"] = _tiene_cuatro_cifras(cats.get(cat, []))
+            base["numeros_aplican"] = cifras is not None
+            if cifras is not None:
+                for datos in base["metodos"].values():
+                    datos["numeros"] = [n for n in datos["numeros"] if len(n) == cifras]
             pendientes.append(base)
             continue
         base["sorteo"] = obj
-        base["azar"] = azar(obj)
+        base["azar"] = azar(obj, cifras=_cifras_registro(metodos))
         base["metodos"] = {}
         for m, r in metodos.items():
             nums, ends = r.lista_numeros(), r.lista_terminaciones()
@@ -213,6 +234,28 @@ def _evaluar(grupos, sorteos):
 def _historial(comparados):
     return [{m: c["metodos"].get(m, {}).get("digitos_media") for m in ("ml", "estadistico")}
             for c in comparados]
+
+
+def _reemplazar_obsoleto(session, grupos, cats, cat, cifras, numeros_nuevos):
+    """Delete the pending record(s) of `cat` frozen with numbers of the wrong length.
+
+    Only for 5-digit categories, only when `numeros_nuevos` has numbers that can hit, and only
+    when the pending record has none of the right length: so it happens once and never churns.
+    Returns True if something was deleted (the caller then freezes the new record)."""
+    if cifras != 5 or not numeros_nuevos:
+        return False
+    borrado = False
+    for (c, _, _), metodos in grupos.items():
+        if c != cat or objetivo(next(iter(metodos.values())), cats.get(cat, [])) is not None:
+            continue                                          # another category, or already compared
+        if any(len(n) == cifras for r in metodos.values() for n in r.lista_numeros()):
+            continue
+        for r in metodos.values():
+            session.delete(r)
+        borrado = True
+    if borrado:
+        session.flush()        # the deletes must reach the DB before the inserts: unique index
+    return borrado
 
 
 def registrar(session, sorteos, recos, hoy=None, ahora=None):
@@ -236,15 +279,25 @@ def registrar(session, sorteos, recos, hoy=None, ahora=None):
     hechos = []
     for cat, r in recos.items():
         cat_sorteos = cats.get(cat, [])
-        if not cat_sorteos or cat in pendientes_cat or not r or not r.get("estadistico"):
+        if not cat_sorteos or not r or not r.get("estadistico"):
             continue
         ultima = max(s["fecha"] for s in cat_sorteos)
         if date.fromisoformat(ultima) < hoy - timedelta(days=DIAS_CATEGORIA_ACTIVA):
             continue
+        cifras = cifras_categoria(cat_sorteos)
         est, ml = r["estadistico"], r.get("ml")
-        if not _tiene_cuatro_cifras(cat_sorteos):     # out of scope: only endings are frozen
+        if cifras is None:                            # nothing to hit: only endings are frozen
             est = {**est, "numeros": []}
             ml = {**ml, "numeros": []} if ml else None
+        else:
+            # Only numbers as long as the category's prizes can hit. There is no ML for 5 digits.
+            est = {**est, "numeros": [n for n in est["numeros"] if len(n) == cifras]}
+            ml = {**ml, "numeros": [n for n in ml["numeros"] if len(n) == cifras]} if ml and cifras == 4 else None
+        if cat in pendientes_cat:
+            # A pending record frozen with numbers that can't hit (4 digits for extraordinario) is
+            # replaced once, as soon as there are numbers that can. Never touches 4-digit records.
+            if not _reemplazar_obsoleto(session, grupos, cats, cat, cifras, est["numeros"]):
+                continue
         p = peso if ml else 0.0
         filas = {"estadistico": est}
         if ml:
@@ -306,7 +359,8 @@ def resumen(session, sorteos):
             "terminacion_numeros": sum(f["terminacion_numeros"] for f, _ in con_numeros),
             "terminacion_numeros_azar": sum(a["terminacion_numeros"] for _, a in con_numeros),
             "digitos_media": sum(d for d, _ in dig) / len(dig) if dig else None,
-            "digitos_media_azar": 0.4,
+            # chance level: 0.1 per digit, so 0.4 for 4-digit numbers and 0.5 for 5-digit ones
+            "digitos_media_azar": round(sum(a for _, a in dig) / len(dig), 10) if dig else 0.4,
             "terminaciones_media": sum(f["terminaciones_aciertos"] for f, _ in filas) / n if n else None,
             "terminaciones_media_azar": sum(a["terminaciones_aciertos"] for _, a in filas) / n if n else None,
             "alguna_terminacion_pct": 100 * sum(f["alguna_terminacion"] for f, _ in filas) / n if n else None,

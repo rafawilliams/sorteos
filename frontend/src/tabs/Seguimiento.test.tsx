@@ -230,8 +230,21 @@ describe('recomendaciones congeladas', () => {
     montar()
     await screen.findByText('Sorteos comparados')
     const tarjeta = tarjetaDe('Extraordinario')
-    expect(within(tarjeta).getAllByText('sin números (premios de 5 cifras)').length).toBeGreaterThan(0)
+    expect(within(tarjeta).getAllByText('sin números (la categoría no tiene premios de 4 ni 5 cifras)').length).toBeGreaterThan(0)
     expect(tarjeta).toHaveTextContent('Terminaciones:')
+  })
+
+  it('el extraordinario muestra sus números de 5 cifras', async () => {
+    const d = copia()
+    const p = d.pendientes.find((x) => x.categoria === 'extraordinario')!
+    p.numeros_aplican = true
+    p.metodos.estadistico!.numeros = ['81726', '41726', '71726', '51726', '81700']
+    control.getSeguimiento.mockResolvedValue(ok(d))
+    montar()
+    await screen.findByText('Sorteos comparados')
+    const tarjeta = tarjetaDe('Extraordinario')
+    expect(tarjeta).toHaveTextContent('81726 · 41726 · 71726 · 51726 · 81700')
+    expect(tarjeta).not.toHaveTextContent('sin números')
   })
 
   it('un método sin números lo dice igual', async () => {
@@ -240,7 +253,7 @@ describe('recomendaciones congeladas', () => {
     control.getSeguimiento.mockResolvedValue(ok(d))
     montar()
     await screen.findByText('Sorteos comparados')
-    expect(within(tarjetaDe('Dominical')).getAllByText('sin números (premios de 5 cifras)')).toHaveLength(1)
+    expect(within(tarjetaDe('Dominical')).getAllByText('sin números')).toHaveLength(1)
   })
 
   it('sin pendientes explica cuándo se registran', async () => {
