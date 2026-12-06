@@ -284,3 +284,34 @@ class TestJsonSafe:
     def test_passthrough(self):
         assert _json_safe("hello") == "hello"
         assert _json_safe(42) == 42
+
+
+# ---------------------------------------------------------------------------
+# 5-digit prizes (extraordinario): same exact-probability ranking, five positions
+# ---------------------------------------------------------------------------
+
+class TestCincoCifras:
+    NUMS = ["12345", "12345", "12399", "98765", "12340"]
+
+    def test_default_width_is_still_four(self):
+        assert all(len(r["number"]) == 4 for r in number_recommendation(["1234", "5678"]))
+
+    def test_width_five_gives_five_digit_numbers(self):
+        recs = number_recommendation(self.NUMS, top=5, width=5)
+        assert len(recs) == 5 and all(len(r["number"]) == 5 for r in recs)
+        assert recs[0]["number"] == "12345"            # most frequent digit in every position
+
+    def test_width_five_lift_is_vs_one_in_100000(self):
+        # one number repeated: every position has probability 1 → lift = 10**5, capped at 15
+        r = number_recommendation(["12345"] * 4, top=1, width=5)[0]
+        assert r["number"] == "12345" and r["lift"] == 100000.0 and r["confidence"] == 15.0
+
+    def test_width_five_is_deterministic(self):
+        assert number_recommendation(self.NUMS, width=5) == number_recommendation(self.NUMS, width=5)
+
+    def test_extract_numbers_width_five_only_takes_five_digit_prizes(self):
+        from estadisticas import _extract_numbers
+        s = [{"cat": "extraordinario", "primero": "05309", "segundo": "98327", "tercero": ""},
+             {"cat": "extraordinario", "primero": "1234", "segundo": "61748", "tercero": "12"}]
+        assert _extract_numbers(s, "extraordinario", prize=None, width=5) == ["05309", "98327", "61748"]
+        assert _extract_numbers(s, "extraordinario", prize=None) == ["1234"]

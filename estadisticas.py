@@ -7,6 +7,7 @@ listas de sorteos (`list[dict]`) ya normalizados y devuelven estructuras nativas
 """
 
 import datetime as _dt
+import itertools
 from math import comb
 from collections import Counter, defaultdict
 
@@ -51,8 +52,9 @@ def _es_4_cifras(p: str) -> bool:
 
 
 def _extract_numbers(sorteos: list[dict], category: str | None = None,
-                     prize: str | None = "primero") -> list[str]:
-    """4-digit prizes in draw order. `prize=None` takes 1st, 2nd and 3rd of each draw, in that order."""
+                     prize: str | None = "primero", width: int = 4) -> list[str]:
+    """Prizes of exactly `width` digits (4 by default; 5 for extraordinario) in draw order.
+    `prize=None` takes 1st, 2nd and 3rd of each draw, in that order."""
     prizes = ("primero", "segundo", "tercero") if prize is None else (prize,)
     nums = []
     for s in sorteos:
@@ -60,7 +62,7 @@ def _extract_numbers(sorteos: list[dict], category: str | None = None,
             continue
         for pr in prizes:
             p = s.get(pr, "")
-            if _es_4_cifras(p):
+            if len(p or "") == width:
                 nums.append(p)
     return nums
 
@@ -105,20 +107,21 @@ def hot_cold(numbers: list[str], top: int = 10) -> dict:
     }
 
 
-def number_recommendation(numbers: list[str], top: int = 5) -> list[dict]:
-    """Top numbers by the exact probability of their 4 digits (recency-weighted frequency per position).
+def number_recommendation(numbers: list[str], top: int = 5, width: int = 4) -> list[dict]:
+    """Top numbers by the exact probability of their digits (recency-weighted frequency per position).
 
+    `width` is the number of digits: 4 for the usual prizes, 5 for extraordinario.
     Deterministic: no sampling. Ties go to numbers already drawn more often, then by number.
     `confidence` / `lift` = times more likely than pure chance (1.0 = chance), capped at 15 like the ML.
     """
     if not numbers:
         return []
 
-    pos_scores: list[Counter] = [Counter() for _ in range(4)]
+    pos_scores: list[Counter] = [Counter() for _ in range(width)]
     total = len(numbers)
     for idx, n in enumerate(numbers):            # newest first: weight 2 → 1
         weight = 1 + (total - idx) / total
-        for pos in range(min(4, len(n))):
+        for pos in range(min(width, len(n))):
             pos_scores[pos][n[pos]] += weight
 
     pos_probs = []
@@ -126,16 +129,17 @@ def number_recommendation(numbers: list[str], top: int = 5) -> list[dict]:
         s = sum(ps.values()) or 1
         pos_probs.append({d: ps[d] / s for d in ps})
 
+    azar = 10 ** width
     hist = Counter(numbers)
     candidatos = []
-    for d0, p0 in pos_probs[0].items():
-        for d1, p1 in pos_probs[1].items():
-            for d2, p2 in pos_probs[2].items():
-                for d3, p3 in pos_probs[3].items():
-                    num = d0 + d1 + d2 + d3
-                    # rounded so float noise does not hide a real tie
-                    lift = round(p0 * p1 * p2 * p3 * 10_000, 9)
-                    candidatos.append((-lift, -hist[num], num))
+    for combo in itertools.product(*(pp.items() for pp in pos_probs)):
+        num = "".join(d for d, _ in combo)
+        p = 1.0
+        for _, pd in combo:
+            p *= pd
+        # rounded so float noise does not hide a real tie
+        lift = round(p * azar, 9)
+        candidatos.append((-lift, -hist[num], num))
 
     candidatos.sort()
     return [{
@@ -145,6 +149,12 @@ def number_recommendation(numbers: list[str], top: int = 5) -> list[dict]:
         "confidence": min(round(-neg_lift, 2), 15.0),
         "veces": -neg_veces,
     } for neg_lift, neg_veces, num in candidatos[:top]]
+
+
+def recomendar_cinco_cifras(sorteos: list[dict], category: str, top: int = 5) -> list[str]:
+    """Top-`top` 5-digit numbers for a category (extraordinario) from its 1st, 2nd and 3rd prizes."""
+    nums = _extract_numbers(sorteos, category, prize=None, width=5)
+    return [r["number"] for r in number_recommendation(nums, top=top, width=5)]
 
 
 # ---------------------------------------------------------------------------

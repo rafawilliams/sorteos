@@ -23,7 +23,7 @@ from estadisticas import (
     construir_stats, decena_recommendation, digit_frequency, endings_by_prize, endings_frequency,
     endings_hot_cold, endings_recommendation, endings_stats, endings_trend,
     formatos_stats, hot_cold, last_digit_pairs, letra_stats, monthly_recommendation,
-    number_recommendation, position_frequency, series_folio_stats, simular_numero,
+    number_recommendation, position_frequency, recomendar_cinco_cifras, series_folio_stats, simular_numero,
     statistical_backtest, trend_data,
 )
 from loteria import Loteria, categoria_canonica, premio_en_formato
@@ -253,14 +253,19 @@ def _recos_por_categoria(recent: list[dict], stats_by_cat: dict, ml_cat_reco: di
                          ml_cat_endings: dict) -> dict:
     """Top-5 numbers and 10 endings per category and method, as frozen by `seguimiento`."""
     recos = {}
-    for cat, st in stats_by_cat.items():
-        est_nums = [r["number"] for r in st.get("recommendations", [])][:seguimiento.N_NUMEROS]
+    categorias = set(stats_by_cat) | {s["cat"] for s in recent if s.get("cat")}
+    for cat in sorted(categorias):
+        if seguimiento.cifras_categoria([s for s in recent if s.get("cat") == cat]) == 5:
+            # Extraordinario: 5-digit prizes, statistical only (the ML knows 4-digit numbers).
+            est_nums, ml_nums, ml_ends = recomendar_cinco_cifras(recent, cat, seguimiento.N_NUMEROS), [], []
+        else:
+            est_nums = [r["number"] for r in stats_by_cat.get(cat, {}).get("recommendations", [])][:seguimiento.N_NUMEROS]
+            ml_nums = [r["number"] for r in ml_cat_reco.get(cat, [])][:seguimiento.N_NUMEROS]
+            ml_ends = [e["ending"] for e in ml_cat_endings.get(cat, [])][:seguimiento.N_TERMINACIONES]
         if not est_nums:
             continue
         est_ends = [e["ending"] for e in endings_recommendation(
             _extract_endings(recent, cat), top=seguimiento.N_TERMINACIONES)]
-        ml_nums = [r["number"] for r in ml_cat_reco.get(cat, [])][:seguimiento.N_NUMEROS]
-        ml_ends = [e["ending"] for e in ml_cat_endings.get(cat, [])][:seguimiento.N_TERMINACIONES]
         recos[cat] = {
             "estadistico": {"numeros": est_nums, "terminaciones": est_ends},
             "ml": {"numeros": ml_nums, "terminaciones": ml_ends} if ml_nums else None,

@@ -240,8 +240,9 @@ export interface MetodoPendiente {
 }
 
 /**
- * Lo congelado y lo que pasó. Sin premio de 4 cifras (extraordinario) las métricas de números no aplican y
- * valen `null` (`seguimiento.comparar`).
+ * Lo congelado y lo que pasó. Los números se comparan con los premios de su misma longitud (4 cifras; 5 en el
+ * extraordinario). Sin ningún premio de esa longitud las métricas de números no aplican y valen `null`
+ * (`seguimiento.comparar`).
  */
 export interface MetodoComparado extends MetodoPendiente {
   exactos: number | null
@@ -275,7 +276,7 @@ export interface RegistroComparado {
 export interface RegistroPendiente {
   categoria: Categoria
   metodos: Partial<Record<Metodo, MetodoPendiente>>
-  /** `false` si la categoría no tiene premios de 4 cifras: sus números no se pueden acertar. */
+  /** `false` si la categoría no tiene premios de 4 ni de 5 cifras: sus números no se pueden acertar. */
   numeros_aplican: boolean
   peso_ml: number | null
   registrado_en: string

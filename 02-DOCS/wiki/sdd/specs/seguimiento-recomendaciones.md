@@ -36,7 +36,7 @@ Apuntar a mano, antes de cada sorteo, el top-5 y las terminaciones, y compararlo
 - Mejorar la probabilidad de acierto, o prometerla.
 - Usar los fallos registrados como señal extra para reentrenar el modelo (descartado por el dueño).
 - Registrar la decena recomendada (no elegida).
-- Registrar recomendaciones de premios de 2 o 5 cifras.
+- Registrar recomendaciones de premios de 2 cifras.
 - Reconstruir recomendaciones de sorteos pasados: el registro empieza el día en que se active.
 - Cambiar el botón ML/Estadístico actual o su comportamiento.
 
@@ -57,6 +57,7 @@ El dueño de la app (y quien la use) abre la web entre sorteos para ver las reco
 - **Casos límite:**
   - Si nadie abre la web entre dos sorteos de una categoría, ese sorteo queda **sin registro**. Se muestra así y no cuenta en el marcador.
   - Un sorteo cuyo 2º o 3er premio no es de 4 cifras (por ejemplo, el gordito) solo compara números exactos y dígitos con los premios de 4 cifras. Las terminaciones sí usan todos los premios.
+  - **Extraordinario (enmienda 2026-12-05).** Sus premios son de 5 cifras. Se congela el top-5 de **números de 5 cifras** con el método estadístico (producto exacto de frecuencias por posición, como en 4 cifras) más las 10 terminaciones; no hay ML (solo conoce 4 cifras), así que la combinada es igual al estadístico. Los números se comparan con los premios de 5 cifras del sorteo; el azar es 0,5 dígitos por número y premio y 5·3/100 000 de acierto exacto. Un registro pendiente congelado antes con números de 4 cifras (que nunca podrían acertar) se reemplaza una sola vez, antes del sorteo, en cuanto hay números de 5 cifras.
   - Dos sorteos de la misma categoría el mismo día: cada uno se compara con su propio registro si lo hay. Si no, queda sin registro.
   - Si el modelo ML no está entrenado al calcular, se registra solo el estadístico, y la combinada es igual al estadístico.
 - **Errores:** si falla el guardado del registro, las recomendaciones se siguen mostrando con normalidad. El fallo queda en el log, nunca en el navegador.

@@ -83,7 +83,7 @@ function Pendiente({ p }: { p: RegistroPendiente }) {
         return (
           <p className="section-subtitle" key={m}>
             <strong>{etiqueta}</strong>:{' '}
-            <span className="num-cell">{aplican && congelado.numeros.length ? congelado.numeros.join(' · ') : <em>sin números (premios de 5 cifras)</em>}</span>
+            <span className="num-cell">{aplican && congelado.numeros.length ? congelado.numeros.join(' · ') : <em>{aplican ? 'sin números' : 'sin números (la categoría no tiene premios de 4 ni 5 cifras)'}</em>}</span>
             <br />
             <small>Terminaciones: {congelado.terminaciones.join(' ')}</small>
           </p>

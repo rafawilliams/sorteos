@@ -197,7 +197,8 @@ class TestResumen:
         p = {x["categoria"]: x for x in sg.resumen(session, BASE + EXTRA)["pendientes"]}
         assert p["gordito"]["ultima_fecha"] == "2026-10-30" and p["gordito"]["numeros_aplican"] is True
         assert p["extraordinario"]["ultima_fecha"] == "2026-08-16"
-        assert p["extraordinario"]["numeros_aplican"] is False     # by category, not by the list
+        assert p["extraordinario"]["numeros_aplican"] is True      # 5-digit numbers can hit
+        assert p["extraordinario"]["metodos"]["estadistico"]["numeros"] == []   # the old 4-digit ones can't
 
     def test_draw_without_record(self, session):
         sg.registrar(session, BASE, {"dominical": reco()}, hoy=HOY, ahora=AHORA)
@@ -222,7 +223,7 @@ EXTRA = [S(7, "2026-04-19", "extraordinario", "75212", "47253", "85747"),
 
 
 class TestSinCuatroCifras:
-    """Categories whose prizes are not 4-digit (extraordinario) freeze endings only."""
+    """Extraordinario has no 4-digit prizes: 4-digit numbers are dropped, only endings are frozen from them."""
 
     def test_registrar_freezes_endings_only(self, session):
         hechos = sg.registrar(session, BASE + EXTRA, {"extraordinario": reco(ml_nums=False)},
@@ -307,3 +308,119 @@ class TestRegistroDuplicado:
         assert "duplicad" in caplog.text.lower() or "índice" in caplog.text.lower()
         s.close()
         engine.dispose()
+
+
+# ---------------------------------------------------------------------------
+# feat/seguimiento-extraordinario-numeros: 5-digit numbers for extraordinario
+# ---------------------------------------------------------------------------
+
+NUMS5 = ["12345", "12399", "98765", "12340", "55555"]
+
+
+def reco5(**kw):
+    r = reco(ml_nums=False, est_nums=NUMS5, **kw)
+    return r
+
+
+class TestCincoCifras:
+    def test_cifras_categoria(self):
+        assert sg.cifras_categoria(EXTRA) == 5
+        assert sg.cifras_categoria(BASE) == 4
+        assert sg.cifras_categoria([S(1, "2026-01-01", "x", "12", "34", "")]) is None
+        assert sg.cifras_categoria([]) is None
+
+    def test_comparar_five_digit_numbers_against_five_digit_prizes(self):
+        c = sg.comparar(["03997", "14350", "11111", "87686", "55555"], ["86", "53", "00"], EXTRA[1])
+        assert c["exactos"] == 2 and c["numeros_acertados"] == ["03997", "87686"]
+        assert c["terminacion_numeros"] == 2                   # 03997 (97) and 87686 (86) end like a prize
+        # digits in position, 5 numbers × 3 prizes
+        assert c["digitos_media"] is not None and 0 < c["digitos_media"] < 5
+        assert c["terminaciones_aciertos"] == 2
+
+    def test_comparar_five_digit_numbers_without_five_digit_prizes(self):
+        c = sg.comparar(["12345"], ["45"], S(1, "2026-10-28", "miercolito", "7533", "2673", "2458"))
+        assert c["exactos"] is None and c["digitos_media"] is None
+
+    def test_digitos_en_posicion_five(self):
+        assert sg.digitos_en_posicion("12345", "12399") == 3
+        assert sg.digitos_en_posicion("12345", "1234") == 0       # different formats never match
+
+    def test_azar_five_digit(self):
+        a = sg.azar(EXTRA[1], cifras=5)
+        assert a["exactos"] == pytest.approx(5 * 3 / 100000)
+        assert a["digitos_media"] == pytest.approx(0.5)
+        assert a["terminacion_numeros"] == pytest.approx(5 * 3 / 100)
+
+    def test_registrar_freezes_five_digit_numbers_for_extraordinario(self, session):
+        hechos = sg.registrar(session, BASE + EXTRA, {"extraordinario": reco5()}, hoy=HOY, ahora=AHORA)
+        assert hechos == ["extraordinario"]
+        rows = {r.metodo: r for r in session.query(Prediccion).filter_by(categoria="extraordinario").all()}
+        assert set(rows) == {"estadistico", "combinada"}          # no ML for 5 digits
+        assert rows["estadistico"].lista_numeros() == NUMS5
+        assert rows["combinada"].lista_numeros() == NUMS5
+        assert rows["combinada"].peso_ml == 0.0
+
+    def test_registrar_drops_numbers_of_the_wrong_width(self, session):
+        mezcla = reco(ml_nums=False, est_nums=["12345", "1111", "99999"])
+        sg.registrar(session, BASE + EXTRA, {"extraordinario": mezcla}, hoy=HOY, ahora=AHORA)
+        est = session.query(Prediccion).filter_by(categoria="extraordinario", metodo="estadistico").one()
+        assert est.lista_numeros() == ["12345", "99999"]
+
+    def test_registrar_never_gives_ml_numbers_to_a_five_digit_category(self, session):
+        sg.registrar(session, BASE + EXTRA, {"extraordinario": reco(est_nums=NUMS5)}, hoy=HOY, ahora=AHORA)
+        metodos = {r.metodo for r in session.query(Prediccion).filter_by(categoria="extraordinario")}
+        assert "ml" not in metodos                                # its 4-digit numbers can't apply
+
+    def _congelar_viejo(self, session):
+        """The record frozen 2026-10-31: 4-digit numbers for extraordinario."""
+        sg.registrar(session, BASE + EXTRA, {"extraordinario": reco(ml_nums=False)}, hoy=HOY, ahora=AHORA)
+        for r in session.query(Prediccion).filter_by(categoria="extraordinario"):
+            r.numeros = '["2276", "2256", "2076", "2876", "2206"]'
+        session.commit()
+
+    def test_pending_record_with_four_digit_numbers_is_replaced(self, session):
+        self._congelar_viejo(session)
+        ahora = datetime(2026, 12, 5, 12, 0)
+        hechos = sg.registrar(session, BASE + EXTRA, {"extraordinario": reco5()}, hoy=HOY, ahora=ahora)
+        assert hechos == ["extraordinario"]
+        rows = session.query(Prediccion).filter_by(categoria="extraordinario").all()
+        assert len(rows) == 2 and all(r.lista_numeros() == NUMS5 for r in rows)
+        assert all(r.creado_en == ahora for r in rows)
+
+    def test_replacing_is_not_repeated(self, session):
+        self._congelar_viejo(session)
+        sg.registrar(session, BASE + EXTRA, {"extraordinario": reco5()}, hoy=HOY, ahora=AHORA)
+        assert sg.registrar(session, BASE + EXTRA, {"extraordinario": reco5()}, hoy=HOY, ahora=AHORA) == []
+
+    def test_old_record_stays_if_there_is_nothing_better(self, session):
+        self._congelar_viejo(session)
+        # same endings-only reco as before: nothing valid to replace it with
+        assert sg.registrar(session, BASE + EXTRA, {"extraordinario": reco(ml_nums=False)},
+                            hoy=HOY, ahora=AHORA) == []
+        assert session.query(Prediccion).filter_by(categoria="extraordinario").count() == 2
+
+    def test_four_digit_pending_records_are_never_replaced(self, session):
+        sg.registrar(session, BASE, {"dominical": reco()}, hoy=HOY, ahora=AHORA)
+        assert sg.registrar(session, BASE, {"dominical": reco(est_nums=["9999"] * 5)},
+                            hoy=HOY, ahora=AHORA) == []
+        est = session.query(Prediccion).filter_by(metodo="estadistico").one()
+        assert est.lista_numeros()[0] == "1111"
+
+    def test_pending_shows_five_digit_numbers(self, session):
+        sg.registrar(session, BASE + EXTRA, {"extraordinario": reco5()}, hoy=HOY, ahora=AHORA)
+        p = sg.resumen(session, BASE + EXTRA)["pendientes"][0]
+        assert p["numeros_aplican"] is True
+        assert p["metodos"]["estadistico"]["numeros"] == NUMS5
+
+    def test_compared_after_the_draw_counts_in_the_scoreboard(self, session):
+        sg.registrar(session, BASE + EXTRA, {"extraordinario": reco5()}, hoy=HOY, ahora=AHORA)
+        llegado = BASE + EXTRA + [S(20, "2026-12-13", "extraordinario", "12345", "00000", "55555")]
+        r = sg.resumen(session, llegado)
+        c = r["comparados"][0]
+        assert c["metodos"]["estadistico"]["exactos"] == 2
+        assert c["metodos"]["estadistico"]["numeros_acertados"] == ["12345", "55555"]
+        assert c["azar"]["exactos"] == pytest.approx(5 * 3 / 100000)
+        m = r["marcador"]["estadistico"]
+        assert m["sorteos_numeros"] == 1 and m["exactos"] == 2
+        assert m["exactos_azar"] == pytest.approx(5 * 3 / 100000)
+        assert m["digitos_media_azar"] == pytest.approx(0.5)      # 5 digits: 0.5, not 0.4

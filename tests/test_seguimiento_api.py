@@ -105,3 +105,34 @@ def test_calcular_stats_registers_and_caches(fake_db, monkeypatch):
     assert result == {"by_category": {}}
     assert hechos == ["gordito"]
     assert calls == ["stats"]
+
+
+EXTRA = [
+    {"id": "20", "fecha": "2026-04-19", "cat": "extraordinario", "primero": "75212", "segundo": "47253", "tercero": "85747"},
+    {"id": "21", "fecha": "2026-08-16", "cat": "extraordinario", "primero": "03997", "segundo": "14353", "tercero": "87686"},
+]
+
+
+def test_recos_extraordinario_five_digit_numbers_without_ml():
+    """Extraordinario has no 4-digit prizes: it gets 5-digit statistical numbers and no ML."""
+    # Not in by_category (no 4-digit stats), or there with stale 4-digit numbers from old draws.
+    for stats_by_cat in ({}, {"extraordinario": {"recommendations": [{"number": "2276"}]}}):
+        recos = app_module._recos_por_categoria(SORTEOS + EXTRA, stats_by_cat, {}, {})
+        e = recos["extraordinario"]
+        assert len(e["estadistico"]["numeros"]) == 5
+        assert all(len(n) == 5 and n.isdigit() for n in e["estadistico"]["numeros"])
+        assert e["ml"] is None
+        assert len(e["estadistico"]["terminaciones"]) > 0
+
+
+def test_recos_extraordinario_uses_its_own_five_digit_prizes():
+    recos = app_module._recos_por_categoria(SORTEOS + EXTRA, {}, {}, {})
+    # first digit of the most likely number comes from the 6 five-digit prizes of the sample
+    assert recos["extraordinario"]["estadistico"]["numeros"][0][0] in {"7", "4", "8", "0", "1"}
+
+
+def test_recos_four_digit_categories_unchanged_by_extraordinario():
+    stats_by_cat = {"gordito": {"recommendations": [{"number": "1234"}]}}
+    solo = app_module._recos_por_categoria(SORTEOS, stats_by_cat, {}, {})
+    con = app_module._recos_por_categoria(SORTEOS + EXTRA, stats_by_cat, {}, {})
+    assert solo["gordito"] == con["gordito"]
