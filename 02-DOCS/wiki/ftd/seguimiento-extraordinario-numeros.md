@@ -22,11 +22,11 @@ El extraordinario (premios de 5 cifras) solo congelaba terminaciones en Seguimie
 - [x] La pestaña muestra los números del extraordinario — `Seguimiento.test.tsx` («muestra sus números de 5 cifras»).
 - [x] Con datos reales (solo lectura): 93 sorteos, 5 cifras, `04348 04748 54348 44348 04349`, terminaciones iguales a las congeladas.
 - [x] Contra el servidor en marcha (2026-12-26, `GET /api/seguimiento`): el registro viejo se reemplazó el 2026-12-06 por los números de 5 cifras y el sorteo del 2026-12-20 (`53560 88915 97209`) aparece comparado, sin aciertos (0,13 dígitos en posición de media; azar 0,5).
-- [ ] Revisión visual en el navegador — **no ejecutada**.
+- [x] Revisión visual en el navegador (2026-12-26): la tarjeta muestra cinco números de 5 cifras, sus terminaciones y el aviso de que no hay ML.
 
 ## Evidence
 - `pytest` completo: ver Verification en el PR. `npm run typecheck` limpio; Vitest 46 archivos, 1225 pruebas.
 - `app.py` se queda en 448 líneas (límite < 450): el cálculo vive en `estadisticas.recomendar_cinco_cifras`.
 
 ## Next
-Solo queda la revisión visual de la tarjeta en el navegador.
+Nada pendiente.

@@ -19,7 +19,7 @@ Cuando `/api/stats` falla, la sección Predicciones mostraba dos avisos idéntic
 - [x] El resumen con `errorStats` no pinta aviso, botón ni esqueleto — prueba: `PrediccionesResumen.test.tsx` (la prueba anterior exigía el aviso; roja antes del cambio).
 - [x] La sección Predicciones completa muestra un único `role="alert"` y un único «Reintentar» — prueba: `Secciones.test.tsx` (daba 2 antes del cambio).
 - [x] Typecheck, Vitest y build en verde — ver Evidence.
-- [ ] En el navegador, con `/api/stats` fallando, se ve un solo aviso — **no ejecutado**.
+- [x] En el navegador, con `/api/stats` fallando, se ve un solo aviso (2026-12-26): error 500 simulado en el navegador → un aviso con «Reintentar»; al pulsarlo sin el fallo, desaparece.
 
 ## Evidence
 - Antes de implementar: 3 pruebas rojas (`avisar` no existía; el resumen pintaba aviso; la sección tenía 2 alertas).
