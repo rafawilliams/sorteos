@@ -1,7 +1,9 @@
 ---
 author: rafawilliams
 branch: feat/recargar-modelo
-status: in-progress
+status: done
+merged: 2026-12-26
+pr: #72
 ---
 # El servidor recarga el modelo cuando otro proceso lo reentrena
 
@@ -18,10 +20,10 @@ status: in-progress
 - [x] Un archivo ilegible o un guardado interrumpido no dejan al servidor sin modelo — ídem.
 - [x] La caché del servidor se vacía al cambiar el modelo — ídem.
 - [x] Servidor real en el puerto 5001 con la base sembrada: otro proceso reentrena y `/api/stats` pasa de 1750 a 1150 muestras sin reiniciar.
-- [ ] En el servidor real del puerto 5000 — pendiente tras fusionar (hay que reiniciarlo una vez para cargar este código).
+- [x] En el servidor real del puerto 5000 (2026-12-26): otro proceso reentrena con `actualizar_db.reentrenar_modelo()` y, sin reiniciar (mismo PID), `/api/stats` pasa del modelo de las 05:17 al de las 12:40.
 
 ## Evidence
 - `pytest -q -W error::SyntaxWarning` (SQLite sembrada; CI usa MariaDB) → 623 passed, 1 skipped.
 
 ## Next
-Abrir el PR.
+Nada pendiente.

@@ -20,10 +20,11 @@ El modelo (`models/predictor.joblib`) solo se reentrenaba con el botón Actualiz
 - [x] `--sin-reentrenar` omite solo el reentrenamiento — `test_flag_skips_retrain_only`.
 - [x] Un fallo del reentrenamiento no rompe la sincronización ni el Seguimiento — `test_retrain_failure_does_not_fail_the_sync`.
 - [x] El endpoint llama al script con `--sin-reentrenar` — `test_actualizar.py::test_registers_after_sync`.
-- [ ] Ejecución real contra la base y la API — **no ejecutada** (tarda ~1 min y escribe `models/predictor.joblib`).
+- [x] Ejecución real contra la base y la API (2026-12-26): termina sin errores, 0 sorteos insertados.
+- [ ] Reentrenamiento en real tras insertar sorteos — **no observado**: no había sorteos nuevos (la función de reentrenamiento sí se ejecutó aparte con los datos reales).
 
 ## Evidence
 - `pytest` completo: 584 passed, 11 skipped.
 
 ## Next
-Resuelto el 2026-12-26: el servidor recarga el modelo sin reiniciarse ([recargar-modelo](recargar-modelo.md)). Sigue sin comprobarse la ejecución real de `actualizar_db.py` contra la base y la API.
+El servidor recarga el modelo sin reiniciarse ([recargar-modelo](recargar-modelo.md)). Falta ver el reentrenamiento en la próxima sincronización que traiga sorteos.
