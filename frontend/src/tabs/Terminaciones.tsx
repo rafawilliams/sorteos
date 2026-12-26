@@ -166,7 +166,7 @@ export function Componente() {
   return (
     <>
       <Tablist etiqueta="Categoría de las terminaciones recomendadas" pestañas={pestañas} valor={catValida} onCambio={setCat} idPrefijo="endCat" controla={() => ID_RECOMENDADAS} />
-      <div id={ID_RECOMENDADAS} role="region" aria-label="Terminaciones recomendadas" aria-live="polite">
+      <div id={ID_RECOMENDADAS} role="tabpanel" aria-labelledby={`endCat-tab-${catValida}`} aria-live="polite">
         <div style={{ marginBottom: 12, fontSize: '0.8rem', color: 'var(--text-muted)' }}>
           Terminaciones recomendadas — <span style={{ color: ml ? 'var(--accent-green)' : 'var(--gold-400)' }}>{ml ? '🤖 Machine Learning' : '📊 Estadístico'}</span>
         </div>
