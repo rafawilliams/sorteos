@@ -1,7 +1,9 @@
 ---
 author: Rafael Williams
 branch: test/decenas-limites
-status: in-progress
+status: done
+merged: 2026-11-05
+pr: #33
 ---
 # Decenas: tests de los límites que el revisor señaló
 

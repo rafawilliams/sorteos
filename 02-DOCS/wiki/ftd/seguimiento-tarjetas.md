@@ -1,7 +1,9 @@
 ---
 author: Rafael Williams
 branch: feat/seguimiento-tarjetas
-status: in-progress
+status: done
+merged: 2026-11-05
+pr: #30
 ---
 # Seguimiento: tarjetas de «Recomendaciones congeladas» que se entienden solas
 

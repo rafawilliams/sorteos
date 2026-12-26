@@ -1,7 +1,9 @@
 ---
 author: Rafael Williams
 branch: fix/decenas-honestas
-status: in-progress
+status: done
+merged: 2026-11-05
+pr: #27
 ---
 # Decenas: confianza honesta, muestra mínima, backtest y datos coherentes
 

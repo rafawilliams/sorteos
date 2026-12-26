@@ -1,7 +1,9 @@
 ---
 author: Rafael Williams
 branch: feat/recos-tres-premios
-status: in-progress
+status: done
+merged: 2026-11-05
+pr: #24
 ---
 # Recomendaciones por categoría con los 3 premios
 

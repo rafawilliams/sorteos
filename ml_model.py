@@ -4,7 +4,9 @@ Uses Gradient Boosted Trees with per-position digit classifiers
 and rich feature engineering from historical draw sequences.
 """
 
+import logging
 import os
+import threading
 import time
 from collections import Counter
 from pathlib import Path
@@ -35,6 +37,8 @@ class LotteryPredictor:
         self.train_date = None
         self.train_samples = 0
         self.feature_names = []
+        self._file_version = None  # model file this instance holds
+        self._reload_lock = threading.Lock()
         self._load()
 
     def _new_classifier(self):
@@ -530,31 +534,60 @@ class LotteryPredictor:
     # Persistence
     # ------------------------------------------------------------------
 
+    @staticmethod
+    def _disk_version():
+        """Identity of the model file on disk; None if there is none."""
+        try:
+            stat = MODEL_PATH.stat()
+        except OSError:
+            return None
+        return stat.st_mtime_ns, stat.st_size
+
+    def reload_if_changed(self) -> bool:
+        """Load the model again if another process (actualizar_db.py) saved a new one."""
+        if self._disk_version() in (None, self._file_version):
+            return False
+        with self._reload_lock:
+            if self._disk_version() in (None, self._file_version):
+                return False
+            return self._load()
+
     def _save(self):
         MODEL_DIR.mkdir(exist_ok=True)
-        joblib.dump({
-            "models": self.models,
-            "trained": self.trained,
-            "train_date": self.train_date,
-            "train_samples": self.train_samples,
-            "feature_names": self.feature_names,
-        }, MODEL_PATH)
+        # Written aside and renamed: a running server never reads a half-written model.
+        tmp = MODEL_PATH.with_name(f"{MODEL_PATH.name}.{os.getpid()}.tmp")
+        try:
+            joblib.dump({
+                "models": self.models,
+                "trained": self.trained,
+                "train_date": self.train_date,
+                "train_samples": self.train_samples,
+                "feature_names": self.feature_names,
+            }, tmp)
+            os.replace(tmp, MODEL_PATH)
+        finally:
+            tmp.unlink(missing_ok=True)
+        self._file_version = self._disk_version()
 
-    def _load(self):
-        if MODEL_PATH.exists():
-            try:
-                data = joblib.load(MODEL_PATH)
-                models = data["models"]
-                if not isinstance(models, list) or len(models) != 4 or any(m is None for m in models):
-                    self.trained = False
-                    return
-                self.models = models
-                self.trained = data["trained"]
-                self.train_date = data["train_date"]
-                self.train_samples = data["train_samples"]
-                self.feature_names = data.get("feature_names", [])
-            except Exception:
-                self.trained = False
+    def _load(self) -> bool:
+        """Load the saved model; on failure whatever is in memory stays."""
+        version = self._disk_version()
+        if version is None:
+            return False
+        try:
+            # joblib is pickle: only ever this app's own file under models/.
+            data = joblib.load(MODEL_PATH)
+            models = data["models"]
+            if not isinstance(models, list) or len(models) != 4 or any(m is None for m in models):
+                return False
+            trained, train_date, samples = data["trained"], data["train_date"], data["train_samples"]
+        except Exception:
+            logging.getLogger(__name__).warning("Could not load %s", MODEL_PATH, exc_info=True)
+            return False
+        self.models, self.trained, self.train_date, self.train_samples = models, trained, train_date, samples
+        self.feature_names = data.get("feature_names", [])
+        self._file_version = version
+        return True
 
 
 # Singleton

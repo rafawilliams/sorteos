@@ -1,7 +1,9 @@
 ---
 author: Rafael Williams
 branch: fix/seguimiento-registro
-status: in-progress
+status: done
+merged: 2026-11-05
+pr: #23
 ---
 # Seguimiento: registro fiable y sin números imposibles
 

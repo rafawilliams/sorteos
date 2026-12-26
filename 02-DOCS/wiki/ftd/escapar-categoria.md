@@ -1,7 +1,9 @@
 ---
 author: Rafael Williams
 branch: fix/escapar-categoria
-status: in-progress
+status: done
+merged: 2026-11-05
+pr: #32
 ---
 # Escapar la categoría (y lo que va con ella) al pintar HTML
 

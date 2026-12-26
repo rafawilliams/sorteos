@@ -1,7 +1,9 @@
 ---
 author: Rafael Williams
 branch: feat/terminaciones-honestas
-status: in-progress
+status: done
+merged: 2026-11-05
+pr: #26
 ---
 # Terminaciones: confianza honesta, por categoría y con su backtest a la vista
 

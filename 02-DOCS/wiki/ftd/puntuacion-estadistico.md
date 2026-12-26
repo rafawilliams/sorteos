@@ -1,7 +1,9 @@
 ---
 author: Rafael Williams
 branch: fix/puntuacion-estadistico
-status: in-progress
+status: done
+merged: 2026-11-05
+pr: #25
 ---
 # Puntuación del estadístico: determinista y honesta
 
