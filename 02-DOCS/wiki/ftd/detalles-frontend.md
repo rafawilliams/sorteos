@@ -1,7 +1,9 @@
 ---
 author: rafawilliams
 branch: fix/detalles-frontend
-status: in-progress
+status: done
+merged: 2026-12-26
+pr: #77
 ---
 # Tres detalles de accesibilidad y pruebas del frontend
 
@@ -22,4 +24,4 @@ Cerrar Q4, Q14 y Q15 de la cola de la migración a React ([progreso](../sdd/prog
 - `npm run typecheck` limpio; Vitest 46 archivos, 1228 pruebas; `npm run build` correcto.
 
 ## Next
-Abrir el PR.
+Fusionado con el PR #77. La comprobación con lector de pantalla queda a criterio del dueño.

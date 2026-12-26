@@ -676,3 +676,14 @@ Islas Mis Números y Comparador, componente `Chart`, retirada del código antigu
 - plan y spec pasan a `implemented`. La constitución ya estaba en v2.0.0 con su entrada en el registro de cambios.
 - no ejecutado (ver la verificación): las 28 capturas finales y la revisión de teclado con teclas reales (T057), la revisión de tier 1 de T047 a T057, `POST /api/actualizar` con un token válido y los 503, 502 y 500 contra el servidor real, y `-W error::SyntaxWarning` dentro del CI.
 - decisiones abiertas al cierre: Q1, Q3, Q4, Q5, Q7, Q9, Q11, Q14, Q15 y Q16 siguen en la cola (no bloquean); Q6, Q8, Q10, Q12, Q13 y Q17 quedaron resueltas por el código.
+
+## Revisión de la cola — 2026-12-26
+Estado de cada punto, comprobado contra el código de `main`:
+- Q1: obsoleto. `REVIEW.md` sigue sin existir, pero era para los revisores de `rsc`, retirado en el PR #73.
+- Q3: **abierto**. Los arreglos de la ronda 3 de T008 siguen sin revisión; es código de pruebas y sus pruebas corren en CI.
+- Q4, Q14, Q15: resueltos en el PR #77.
+- Q5: cubierto. La suite de contrato se ejecuta contra `ReactStore`, el doble y `StoreManual`.
+- Q7: resuelto. Todos los esqueletos van dentro de un `role="status"` con nombre.
+- Q9: resuelto. Todos los consumidores de `Chart` memorizan y tienen prueba de estabilidad (faltaba la del radar, añadida con esta revisión).
+- Q11: resuelto el 2026-11-12 (la lista de cierre lo nombraba por error).
+- Q16: resuelto con `EsperaStats`.

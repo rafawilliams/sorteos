@@ -233,6 +233,20 @@ describe('isla Estadísticas: gráficos', () => {
     expect(screen.queryByRole('img', { name: 'Gráfico de dispersión correlación premios' })).toBeNull()
   })
 
+  it('los datos del radar son estables entre renders (el gráfico real no se recrea)', () => {
+    const { rerender, store } = montar()
+    const antes = graficoDe('Gráfico radar comparación por categoría')
+    rerender(
+      <StoreProvider store={store}>
+        <Componente />
+      </StoreProvider>,
+    )
+    const despues = graficoDe('Gráfico radar comparación por categoría')
+    expect(despues).not.toBe(antes)
+    expect(despues.datos).toBe(antes.datos)
+    expect(despues.opciones).toBe(antes.opciones)
+  })
+
   it('los datos de la dispersión son estables entre renders (el gráfico real no se recrea)', () => {
     const { rerender, store } = montar()
     const antes = graficoDe('Gráfico de dispersión correlación premios')
