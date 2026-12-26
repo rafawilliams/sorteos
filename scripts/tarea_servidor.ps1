@@ -4,9 +4,10 @@
 
 .DESCRIPTION
   Crea la tarea «Loteria-Servidor» en el Programador de tareas, solo para el usuario actual (no pide administrador):
-    - arranca `python servir.py` (waitress, solo 127.0.0.1) al iniciar sesión;
-    - si el proceso falla, Windows lo reinicia cada minuto, sin límite de intentos;
+    - ejecuta scripts\servidor_bucle.cmd al iniciar sesión: lanza `python servir.py` (waitress, solo 127.0.0.1) y, si
+      termina por una caída, lo relanza a los 5 s, sin límite de intentos;
     - guarda la salida en logs\servidor.log.
+  El «reiniciar si falla» del Programador de tareas no se usa: no actúa cuando el programa termina con código de error.
   Ejecútalo desde el checkout principal (donde están .venv y .env): la tarea apunta a la carpeta que contiene este script.
 
 .EXAMPLE
@@ -19,6 +20,7 @@ $ErrorActionPreference = 'Stop'
 $Nombre = 'Loteria-Servidor'
 $Raiz = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 $Python = Join-Path $Raiz '.venv\Scripts\python.exe'
+$Bucle = Join-Path $Raiz 'scripts\servidor_bucle.cmd'
 $Logs = Join-Path $Raiz 'logs'
 
 if ($Quitar) {
@@ -36,11 +38,9 @@ if (-not (Test-Path $Python)) { throw "No encuentro $Python. Crea el entorno vir
 if (-not (Test-Path (Join-Path $Raiz '.env'))) { throw "No encuentro $Raiz\.env. Ejecuta este script desde el checkout principal, no desde un worktree." }
 New-Item -ItemType Directory -Force $Logs | Out-Null
 
-$Accion = New-ScheduledTaskAction -Execute 'cmd.exe' -WorkingDirectory $Raiz `
-    -Argument ('/c ""{0}" servir.py >> "{1}" 2>&1"' -f $Python, (Join-Path $Logs 'servidor.log'))
+$Accion = New-ScheduledTaskAction -Execute 'cmd.exe' -WorkingDirectory $Raiz -Argument ('/c ""{0}""' -f $Bucle)
 $Disparador = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
-$Ajustes = New-ScheduledTaskSettingsSet -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1) `
-    -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew `
+$Ajustes = New-ScheduledTaskSettingsSet -ExecutionTimeLimit ([TimeSpan]::Zero) -MultipleInstances IgnoreNew `
     -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -StartWhenAvailable
 $Principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive
 
