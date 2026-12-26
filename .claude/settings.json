@@ -51,6 +51,9 @@
       "Bash(aidlc team-board)",
       "Bash(aidlc team-board *)"
     ],
+    "deny": [
+      "PowerShell"
+    ],
     "ask": [
       "Bash(git push --force*)",
       "Bash(git push -f*)",
