@@ -76,6 +76,7 @@ Ensemble of **4 HistGradientBoostingClassifier** models, one per digit position 
 - **Prediction**: Averages probabilities over last 20 draws, applies temperature smoothing (1.5), then Monte Carlo samples 50K numbers. Confidence capped at 15%.
 - **Backtesting**: `predictor.backtest(sorteos, last_n)` — batch `predict_proba` evaluation with per-position Top-1/Top-3 accuracy metrics
 - Singleton instance `predictor` is loaded at import time from joblib cache
+- A running server reloads it when another process (`actualizar_db.py`) saves a new one: `_cache_get` calls `predictor.reload_if_changed()` and clears the cache; `_save` writes aside and renames, and a file that fails to load leaves the model in memory
 
 ⚠️ First `/api/stats` call triggers ML training if model not cached (~50-100s). Subsequent calls use cached model (<1s).
 

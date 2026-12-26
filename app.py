@@ -91,6 +91,7 @@ CACHE_TTL = 300  # 5 minutes
 
 
 def _cache_get(key: str):
+    if predictor.reload_if_changed(): _cache.clear()  # retrained elsewhere: cached results are stale
     entry = _cache.get(key)
     if entry and (time.time() - entry["ts"]) < CACHE_TTL:
         return entry["data"]
