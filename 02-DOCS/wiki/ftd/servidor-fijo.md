@@ -23,7 +23,7 @@ pr: #68
 - [x] El script de la tarea tiene sintaxis válida — prueba: analizador de PowerShell (`Parser.ParseFile`, 0 errores).
 - [x] La tarea se registra y arranca el servidor: `Loteria-Servidor` en estado Running, `http://127.0.0.1:5000` → 200, `total` 9298 (base real), escucha solo en `127.0.0.1` — prueba: `scripts/tarea_servidor.ps1` ejecutado el 2026-11-14 desde el checkout principal.
 - [x] Tras matar el proceso, el servidor vuelve solo — prueba: **la primera versión fallaba** (ver Corrección); con `scripts/servidor_bucle.cmd`, dos muertes seguidas del proceso → reinicio en ~12 s cada una, en el puerto 5001 con la base sembrada.
-- [ ] Re-registrar la tarea con el bucle y repetir la prueba de muerte en el 5000 — pendiente tras fusionar esta corrección.
+- [x] Tarea re-registrada con el bucle y prueba de muerte en el 5000 (2026-12-26, tras fusionar el PR #71): proceso matado → vuelve a responder en 11 s, `total` 9311, escucha solo en `127.0.0.1`; `logs/servidor.log` registra la caída y el reinicio.
 
 ## Evidence
 - `pytest -q -W error::SyntaxWarning` (base sembrada) → 590 passed, 1 skipped. `pip-audit -r requirements.txt --ignore-vuln PYSEC-2026-217` → sin vulnerabilidades conocidas (1 ignorada, la de siempre).
@@ -34,4 +34,4 @@ pr: #68
 La primera versión confiaba en «reiniciar si falla» del Programador de tareas (`RestartCount`). Probado de verdad: se mató el proceso del servidor, 150 s después seguía parado (tarea `Ready`, resultado `-1`). Ese ajuste no actúa cuando un programa termina con código de error. Arreglo: la tarea ejecuta `scripts/servidor_bucle.cmd`, que relanza `servir.py` a los 5 s cuando termina (espera con `ping`, porque `timeout` falla sin consola). Además, `CLAUDE.md` llevaba un tabulador en lugar de `	` en la ruta del script; corregido.
 
 ## Next
-Fusionado en main el 2026-11-14 (470bf98).
+Nada pendiente. La corrección del reinicio entró con el PR #71 (2026-12-26).

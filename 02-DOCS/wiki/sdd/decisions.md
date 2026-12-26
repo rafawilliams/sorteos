@@ -198,3 +198,10 @@ Context    — El gate de ASDD clasifica el cambio de `tests.yml` como tier 2 (c
 Decision   — Spec mínima `ci-syntaxwarning` con la prueba en negativo (`"\d"` falla bajo el flag) como criterio. Se descartó apagar el gate (`.rsc/.no-asdd-gate`): desactivaría la protección en todo el proyecto.
 Why        — Cierra el criterio 8 de T058, que solo se había comprobado a mano.
 Estado     — aprobada por el dueño el 2026-11-12.
+
+## 2026-12-26 — El servidor recarga el modelo reentrenado por otro proceso  (feature: recargar-modelo)
+Context    — `actualizar_db.py` guarda un modelo nuevo y el servidor seguía con el anterior hasta reiniciarse.
+Options    — (a) comprobar el archivo al leer la caché; (b) un hilo que lo vigile; (c) que el script llame al servidor.
+Decision   — (a).
+Why        — No añade hilos, dependencias ni un canal autenticado entre procesos; cuesta un `stat` por lectura de caché.
+Estado     — pedida por el dueño el 2026-12-26.

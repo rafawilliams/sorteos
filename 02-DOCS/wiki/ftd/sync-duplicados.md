@@ -1,7 +1,9 @@
 ---
 author: Rafael Williams
 branch: fix/sync-duplicados
-status: in-progress
+status: done
+merged: 2026-11-05
+pr: #29
 ---
 # Sincronización: no insertar sorteos con fecha corregida ni copias de otra categoría
 

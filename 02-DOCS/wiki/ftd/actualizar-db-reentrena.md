@@ -1,7 +1,9 @@
 ---
 author: rafawilliams
 branch: feat/actualizar-db-reentrena
-status: in-progress
+status: done
+merged: 2026-12-06
+pr: #69
 ---
 # `actualizar_db.py` reentrena el modelo ML
 
@@ -24,4 +26,4 @@ El modelo (`models/predictor.joblib`) solo se reentrenaba con el botón Actualiz
 - `pytest` completo: 584 passed, 11 skipped.
 
 ## Next
-Pendiente: probar el flujo real y decidir si el servidor debe recargar el modelo de disco tras un reentrenamiento externo.
+Resuelto el 2026-12-26: el servidor recarga el modelo sin reiniciarse ([recargar-modelo](recargar-modelo.md)). Sigue sin comprobarse la ejecución real de `actualizar_db.py` contra la base y la API.

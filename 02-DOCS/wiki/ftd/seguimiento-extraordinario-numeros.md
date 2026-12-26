@@ -1,7 +1,9 @@
 ---
 author: rafawilliams
 branch: feat/seguimiento-extraordinario-numeros
-status: in-progress
+status: done
+merged: 2026-12-06
+pr: #70
 ---
 # Seguimiento recomienda números de 5 cifras para el extraordinario
 
@@ -19,11 +21,12 @@ El extraordinario (premios de 5 cifras) solo congelaba terminaciones en Seguimie
 - [x] `_recos_por_categoria` genera los números de 5 cifras aunque la categoría no esté en `by_category` — `tests/test_seguimiento_api.py`.
 - [x] La pestaña muestra los números del extraordinario — `Seguimiento.test.tsx` («muestra sus números de 5 cifras»).
 - [x] Con datos reales (solo lectura): 93 sorteos, 5 cifras, `04348 04748 54348 44348 04349`, terminaciones iguales a las congeladas.
-- [ ] En el navegador / contra el servidor en marcha — **no ejecutado**: el registro viejo de la base real se reemplaza cuando el servidor de esta rama calcule `/api/stats` por primera vez.
+- [x] Contra el servidor en marcha (2026-12-26, `GET /api/seguimiento`): el registro viejo se reemplazó el 2026-12-06 por los números de 5 cifras y el sorteo del 2026-12-20 (`53560 88915 97209`) aparece comparado, sin aciertos (0,13 dígitos en posición de media; azar 0,5).
+- [ ] Revisión visual en el navegador — **no ejecutada**.
 
 ## Evidence
 - `pytest` completo: ver Verification en el PR. `npm run typecheck` limpio; Vitest 46 archivos, 1225 pruebas.
 - `app.py` se queda en 448 líneas (límite < 450): el cálculo vive en `estadisticas.recomendar_cinco_cifras`.
 
 ## Next
-Probar en el navegador tras fusionar y reiniciar el servidor; después del sorteo de diciembre comprobar que la tarjeta pasa a «comparados» con aciertos de 5 cifras.
+Solo queda la revisión visual de la tarjeta en el navegador.
