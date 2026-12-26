@@ -50,7 +50,21 @@
       "Bash(aidlc config flags --clear-bypass AIDLC_DISABLE_SUMMARY_CONFIRMATION --yes)",
       "Bash(aidlc team-board)",
       "Bash(aidlc team-board *)"
+    ],
+    "ask": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)",
+      "PowerShell(git push --force*)",
+      "PowerShell(git push -f*)",
+      "PowerShell(git push * --force*)",
+      "PowerShell(git push * -f*)"
     ]
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
   },
   "env": {
     "AWS_AIDLC_DEFAULT_SCOPE": "classic"
