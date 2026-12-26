@@ -14,7 +14,7 @@ export function Balls({ valor, variante = 'gold', tamano = 'lg' }: BallsProps) {
   const texto = String(valor ?? '').trim()
   if (!texto) return <span className="num-empty">—</span>
   return (
-    <span className={`lotto-balls lotto-balls-${tamano}`} aria-label={texto}>
+    <span className={`lotto-balls lotto-balls-${tamano}`} role="img" aria-label={texto}>
       {Array.from(texto).map((caracter, i) => (
         <span key={i} className={`lotto-ball ball-${variante}`} aria-hidden="true">
           {caracter}

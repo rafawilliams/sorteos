@@ -99,7 +99,7 @@ export function Componente() {
           </div>
         </EsperaStats>
       ) : (
-        <div id={ID_REGION} role="region" aria-label="Números recomendados" aria-live="polite">
+        <div id={ID_REGION} role="tabpanel" aria-labelledby={`recoCat-tab-${catValida}`} aria-live="polite">
           {recos.length === 0 ? (
             <p style={{ color: 'var(--text-muted)', textAlign: 'center', padding: 40 }}>No hay suficientes datos para esta combinación.</p>
           ) : (

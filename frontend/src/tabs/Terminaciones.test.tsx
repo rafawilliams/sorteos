@@ -34,7 +34,7 @@ function montar(estado: Partial<Snapshot> = {}) {
   return { store, ...vista }
 }
 const texto = (el: Element | null | undefined) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim()
-const recomendadas = () => screen.getByRole('region', { name: 'Terminaciones recomendadas' })
+const recomendadas = () => screen.getByRole('tabpanel')
 const tarjetas = () => Array.from(recomendadas().querySelectorAll('.reco-card')) as HTMLElement[]
 const nota = () => document.querySelector('.terminaciones-nota')
 const tarjetaDe = (titulo: string) => screen.getByRole('heading', { name: titulo }).closest('.card') as HTMLElement
@@ -53,7 +53,7 @@ describe('isla Terminaciones: estados', () => {
   it('sin estadísticas enseña el esqueleto de carga y ningún contenido', () => {
     montar({ stats: null })
     expect(screen.getByRole('status', { name: 'Cargando terminaciones' })).toBeTruthy()
-    expect(screen.queryByRole('region', { name: 'Terminaciones recomendadas' })).toBeNull()
+    expect(screen.queryByRole('tabpanel')).toBeNull()
   })
 
   it('con la carga de estadísticas fallida dice que no se pudo y ofrece reintentar, sin esqueleto', () => {
@@ -361,5 +361,28 @@ describe('isla Terminaciones: tendencia mensual', () => {
       [3, 2],
       [1, 0],
     ])
+  })
+})
+
+describe('isla Terminaciones: accesibilidad del panel', () => {
+  it('el panel es un tabpanel con el nombre de la categoría elegida', async () => {
+    montar()
+    const panel = screen.getByRole('tabpanel', { name: 'Todos' })
+    await userEvent.click(screen.getByRole('tab', { name: 'Dominical' }))
+    expect(screen.getByRole('tabpanel', { name: 'Dominical' })).toBe(panel)
+    expect(panel.getAttribute('aria-labelledby')).toBe(screen.getByRole('tab', { name: 'Dominical' }).id)
+  })
+})
+
+// El `Chart` real destruye y recrea el gráfico si `datos` u `opciones` cambian de identidad.
+describe('isla Terminaciones: el gráfico no se recrea en cada render', () => {
+  it('conserva `datos` y `opciones` al cambiar de categoría o de modo', async () => {
+    const { store } = montar()
+    const primero = ultimoGrafico()
+    await userEvent.click(screen.getByRole('tab', { name: 'Dominical' }))
+    act(() => store.cambiar({ useML: true }))
+    expect(graficos.props.length).toBeGreaterThan(1)
+    expect(ultimoGrafico().datos).toBe(primero.datos)
+    expect(ultimoGrafico().opciones).toBe(primero.opciones)
   })
 })

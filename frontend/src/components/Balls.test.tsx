@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { Balls } from './Balls'
 
@@ -46,6 +46,8 @@ describe('Balls: accesibilidad y estructura', () => {
     const { container } = render(<Balls valor="0074" />)
     const contenedor = container.querySelector('.lotto-balls')
     expect(contenedor).toHaveAttribute('aria-label', '0074')
+    // Sin rol, un `aria-label` en un `span` no se anuncia.
+    expect(screen.getByRole('img', { name: '0074' })).toBe(contenedor)
     for (const b of container.querySelectorAll('.lotto-ball')) expect(b).toHaveAttribute('aria-hidden', 'true')
   })
 

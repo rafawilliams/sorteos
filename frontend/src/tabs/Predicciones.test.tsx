@@ -25,7 +25,7 @@ function montar(estado: Partial<Snapshot> = {}) {
   return { store, ...vista }
 }
 const texto = (el: Element | null | undefined) => (el?.textContent ?? '').replace(/\s+/g, ' ').trim()
-const region = () => screen.getByRole('region', { name: 'Números recomendados' })
+const region = () => screen.getByRole('tabpanel')
 const tarjetas = () => Array.from(region().querySelectorAll('.reco-card')) as HTMLElement[]
 const numeros = () => tarjetas().map((t) => t.querySelector('.lotto-balls')?.getAttribute('aria-label'))
 const premio = (nombre: string) => screen.getByRole('tab', { name: nombre })
@@ -43,7 +43,7 @@ describe('isla Predicciones: estructura', () => {
     expect(screen.getByRole('tablist', { name: 'Filtrar por categoría' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Alternar entre modelo ML y Estadístico' })).toBeTruthy()
     expect(screen.getByRole('status', { name: 'Cargando recomendaciones' })).toBeTruthy()
-    expect(screen.queryByRole('region', { name: 'Números recomendados' })).toBeNull()
+    expect(screen.queryByRole('tabpanel')).toBeNull()
   })
 
   it('con la carga de estadísticas fallida dice que no se pudo y ofrece reintentar, sin esqueleto', () => {
@@ -279,5 +279,15 @@ describe('isla Predicciones: interacción', () => {
     const { store } = montar()
     await userEvent.click(categoria('Dominical'))
     expect(store.llamadas).toEqual([])
+  })
+})
+
+describe('isla Predicciones: accesibilidad del panel', () => {
+  it('el panel es un tabpanel con el nombre de la categoría elegida', async () => {
+    montar()
+    const panel = screen.getByRole('tabpanel', { name: 'Todos' })
+    await userEvent.click(screen.getByRole('tab', { name: 'Dominical' }))
+    expect(screen.getByRole('tabpanel', { name: 'Dominical' })).toBe(panel)
+    expect(panel.getAttribute('aria-labelledby')).toBe(screen.getByRole('tab', { name: 'Dominical' }).id)
   })
 })
