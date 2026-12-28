@@ -122,7 +122,7 @@ export function Secciones() {
       </Seccion>
 
       <Seccion id="tendencias">
-        <Titulo titulo="Tendencias Temporales">Evolución de la frecuencia de dígitos a lo largo del tiempo.</Titulo>
+        <Titulo titulo="Tendencias Temporales">¿Algún dígito está saliendo más o menos de lo normal?</Titulo>
         <Tendencias.Componente />
       </Seccion>
 

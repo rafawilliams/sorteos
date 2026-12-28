@@ -366,3 +366,22 @@ tbody tr{transition:background .2s}tbody tr:hover{background:rgba(212,175,55,0.0
 .build-notice{margin:12px auto;max-width:960px;padding:12px 16px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface-2);color:var(--text-primary);font-size:.9rem}
 .build-notice code{font-family:'JetBrains Mono',monospace;color:var(--gold-300)}
 @media(prefers-reduced-motion:reduce){.nav-tabs,.nav-tabs.open{transition:none}}
+
+/* Tendencias: reparto de dígitos frente al azar */
+.tend-veredicto{font-size:1.05rem;color:var(--text-primary);margin-bottom:4px}
+.tend-nota{font-size:.82rem;color:var(--text-secondary);margin:4px 0 16px}
+.tend-filas{list-style:none;margin:0;padding:0}
+.tend-fila{display:grid;grid-template-columns:2ch 6ch 1fr 17ch;gap:12px;align-items:center;padding:7px 0;border-top:1px solid var(--border);font-size:.9rem}
+.tend-digito{font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--text-primary)}
+.tend-pct{font-family:'JetBrains Mono',monospace;text-align:right;color:var(--text-primary)}
+.tend-pista{position:relative;height:14px;background:var(--surface-2);border-radius:4px}
+.tend-franja{position:absolute;top:0;bottom:0;background:var(--border-strong);border-radius:4px}
+.tend-centro{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--text-muted)}
+.tend-punto{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--accent-green)}
+.tend-estado{color:var(--text-secondary)}
+.tend-alto .tend-punto{background:var(--accent-hot)}
+.tend-alto .tend-estado{color:var(--accent-hot);font-weight:600}
+.tend-bajo .tend-punto{background:var(--accent-cold)}
+.tend-bajo .tend-estado{color:var(--accent-cold);font-weight:600}
+@media(max-width:560px){.tend-fila{grid-template-columns:2ch 6ch 1fr}.tend-estado{grid-column:2/-1}.tend-normal .tend-estado{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
