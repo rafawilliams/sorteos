@@ -1,7 +1,7 @@
 ---
 author: rafawilliams
 branch: feat/estadisticas-claras
-status: in-progress
+status: done
 ---
 # Estadísticas que se entienden
 
@@ -25,4 +25,4 @@ El dueño: «la sección de estadística no se entiende». Diseño aprobado por 
 - `npm run typecheck` limpio; Vitest 47 archivos, 1229 pruebas; `npm run build` correcto.
 
 ## Next
-Commit y PR cuando el dueño lo pida.
+Nada: fusionado en el PR #80.

@@ -151,7 +151,7 @@ class TestRegistrar:
 
 
 class TestObjetivo:
-    def test_second_same_day_draw_is_the_target(self, session):
+    def test_objetivo_takes_a_same_day_draw_with_a_newer_id(self, session):
         sg.registrar(session, BASE, {"dominical": reco()}, hoy=HOY, ahora=AHORA)
         r = session.query(Prediccion).filter_by(metodo="ml").one()
         cat = [s for s in BASE if s["cat"] == "dominical"] + [S(14, "2026-10-25", "dominical", "9999")]
@@ -207,6 +207,31 @@ class TestResumen:
         assert [c["sorteo"]["id"] for c in r["comparados"]] == ["13"]
         assert [s["id"] for s in r["sin_registro"]] == ["14"]
         assert r["marcador"]["ml"]["sorteos"] == 1
+
+    def test_record_that_already_knew_its_draw_is_not_compared(self, session):
+        # The 11-01 draw was stored (id 13) when the record was frozen; it later came back with a
+        # new id, which made it look like the record's "next" draw.
+        conocido = BASE + [S(13, "2026-11-01", "dominical", "1111")]
+        sg.registrar(session, conocido, {"dominical": reco()}, hoy=HOY, ahora=AHORA)
+        renumerado = BASE + [S(14, "2026-11-01", "dominical", "1111")]
+        r = sg.resumen(session, renumerado)
+        assert r["comparados"] == [] and r["pendientes"] == []
+        assert r["marcador"]["estadistico"]["sorteos"] == 0 and r["marcador"]["estadistico"]["exactos"] == 0
+
+    def test_draw_counted_once_when_a_late_record_also_points_at_it(self, session):
+        sg.registrar(session, BASE, {"dominical": reco()}, hoy=HOY, ahora=AHORA)
+        conocido = BASE + [S(13, "2026-11-01", "dominical", "1111")]
+        sg.registrar(session, conocido, {"dominical": reco()}, hoy=HOY, ahora=AHORA)
+        r = sg.resumen(session, BASE + [S(14, "2026-11-01", "dominical", "1111")])
+        assert [c["sorteo"]["id"] for c in r["comparados"]] == ["14"]
+        assert r["marcador"]["estadistico"]["sorteos"] == 1
+
+    def test_a_discarded_record_does_not_block_the_next_one(self, session):
+        conocido = BASE + [S(13, "2026-11-01", "dominical", "1111")]
+        sg.registrar(session, conocido, {"dominical": reco()}, hoy=HOY, ahora=AHORA)
+        renumerado = BASE + [S(14, "2026-11-01", "dominical", "1111")]
+        assert sg.registrar(session, renumerado, {"dominical": reco()}, hoy=HOY, ahora=AHORA) == ["dominical"]
+        assert [p["categoria"] for p in sg.resumen(session, renumerado)["pendientes"]] == ["dominical"]
 
     def test_empty(self, session):
         r = sg.resumen(session, BASE)

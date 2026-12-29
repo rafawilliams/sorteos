@@ -85,3 +85,5 @@ El dueño de la app (y quien la use) abre la web entre sorteos para ver las reco
 
 ## Revisions
 - 2026-10-31 — Aprobada por el dueño («aprobado»). Clarify: fórmula proporcional; suposiciones del azar teórico y del próximo sorteo confirmadas; rama `feat/seguimiento`; resto en autopilot.
+
+**2026-12-28** — Un registro cuyo sorteo objetivo tiene la fecha del último conocido al congelar se ignora (`fix/seguimiento-comparaciones`): ya conocía el resultado.

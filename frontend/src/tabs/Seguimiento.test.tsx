@@ -282,7 +282,7 @@ describe('marcador frente al azar', () => {
     const d = copia()
     d.marcador.ml = {
       sorteos: 12, sorteos_numeros: 9, exactos: 2, exactos_azar: 0.0012, terminacion_numeros: 5, terminacion_numeros_azar: 4.5,
-      digitos_media: 0.4567, digitos_media_azar: 0.4, terminaciones_media: 1.234, terminaciones_media_azar: 1.1,
+      digitos_media: 0.4567, digitos_media_azar: 0.405, terminaciones_media: 1.234, terminaciones_media_azar: 1.1,
       alguna_terminacion_pct: 66.6, alguna_terminacion_pct_azar: 63.2,
     }
     control.getSeguimiento.mockResolvedValue(ok(d))
@@ -297,7 +297,7 @@ describe('marcador frente al azar', () => {
       '12',
       '2 (azar 0.001)',
       '5 (azar 4.5)',
-      '0.457 (azar 0.400)',
+      '0.457 (azar 0.405)',
       '1.23 (azar 1.10)',
       '67% (azar 63%)',
     ])

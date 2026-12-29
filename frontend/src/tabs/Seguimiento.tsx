@@ -135,7 +135,7 @@ function Marcador({ datos }: { datos: Seguimiento }) {
                 <td>{sinNumeros ? '—' : <>{x.exactos ?? 0} <small>(azar {num(x.exactos_azar, 3)})</small></>}</td>
                 <td>{sinNumeros ? '—' : <>{x.terminacion_numeros ?? 0} <small>(azar {num(x.terminacion_numeros_azar, 1)})</small></>}</td>
                 <td>
-                  {num(x.digitos_media, 3)} <small>(azar 0.400)</small>
+                  {num(x.digitos_media, 3)} <small>(azar {num(x.digitos_media_azar, 3)})</small>
                 </td>
                 <td>
                   {num(x.terminaciones_media)} <small>(azar {num(x.terminaciones_media_azar)})</small>
