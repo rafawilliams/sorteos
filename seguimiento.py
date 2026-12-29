@@ -201,6 +201,8 @@ def _evaluar(grupos, sorteos):
     for (cat, ultima_fecha, _), metodos in grupos.items():
         uno = next(iter(metodos.values()))
         obj = objetivo(uno, cats.get(cat, []))
+        if obj is not None and obj["fecha"] == ultima_fecha.isoformat():
+            continue    # frozen with that day's draw already stored (it came back with a new id)
         base = {
             "categoria": cat,
             "registrado_en": uno.creado_en.isoformat(timespec="minutes"),
