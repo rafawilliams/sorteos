@@ -117,7 +117,7 @@ export function Secciones() {
       </Seccion>
 
       <Seccion id="estadisticas">
-        <Titulo titulo="Estadísticas Generales">Frecuencia de dígitos, números calientes y fríos.</Titulo>
+        <Titulo titulo="Estadísticas Generales">Qué ha salido desde el primer sorteo y si algo se sale de lo normal.</Titulo>
         <Estadisticas.Componente />
       </Seccion>
 

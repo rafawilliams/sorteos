@@ -367,7 +367,7 @@ tbody tr{transition:background .2s}tbody tr:hover{background:rgba(212,175,55,0.0
 .build-notice code{font-family:'JetBrains Mono',monospace;color:var(--gold-300)}
 @media(prefers-reduced-motion:reduce){.nav-tabs,.nav-tabs.open{transition:none}}
 
-/* Tendencias: reparto de dígitos frente al azar */
+/* Tendencias y Estadísticas: reparto de dígitos frente al azar */
 .tend-veredicto{font-size:1.05rem;color:var(--text-primary);margin-bottom:4px}
 .tend-nota{font-size:.82rem;color:var(--text-secondary);margin:4px 0 16px}
 .tend-filas{list-style:none;margin:0;padding:0}
@@ -385,3 +385,8 @@ tbody tr{transition:background .2s}tbody tr:hover{background:rgba(212,175,55,0.0
 .tend-bajo .tend-estado{color:var(--accent-cold);font-weight:600}
 @media(max-width:560px){.tend-fila{grid-template-columns:2ch 6ch 1fr}.tend-estado{grid-column:2/-1}.tend-normal .tend-estado{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Estadísticas: listas y bloque plegado */
+.stats-listas{margin-top:24px}
+.mas-datos{margin-top:8px}
+.mas-datos>summary{cursor:pointer;padding:12px 0;color:var(--text-secondary);font-weight:600}
+.mas-datos>summary:focus-visible{outline:2px solid var(--border-strong);outline-offset:2px}
