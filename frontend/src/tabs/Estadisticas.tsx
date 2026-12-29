@@ -1,21 +1,16 @@
-// Isla «Estadísticas» (spec frontend-react, T047). Equivale a `renderStatsForPrize`, `renderSeriesLetras`, `renderFormatos`,
-// `renderRadarChart`, `renderScatterChart`, `initStatsPrizeTabs` y `selectStatsPrize` de static/app.js: selector de premio,
-// frecuencia de dígitos, terminaciones populares, números calientes y fríos, series y letras, radar por categoría,
-// dispersión 1.º contra 2.º y el panel de premios de otros formatos (2 y 5 cifras).
+// Isla «Estadísticas»: selector de premio; si algún dígito se sale de lo que da el azar en todo el historial, las
+// terminaciones y los números que más han salido y, plegado en «Más datos», series, letras y premios de 2 y 5 cifras.
 // El título y el subtítulo de la sección siguen en la plantilla.
-import type { ChartData, ChartOptions } from 'chart.js'
-import { useCallback, useMemo, type ReactNode } from 'react'
-import type { EstadisticasPremio, FormatoPremio, Premio, Sorteo, Stats } from '../api/types'
+import type { ReactNode } from 'react'
+import type { EstadisticasPremio, FormatoPremio, Premio } from '../api/types'
 import { Barras } from '../components/Barras'
 import { CeldasPosicion } from '../components/CeldasPosicion'
-import { Chart } from '../components/Chart'
 import { EsperaStats } from '../components/EsperaStats'
+import { RepartoDigitos } from '../components/RepartoDigitos'
 import { Tablist } from '../components/Tablist'
 import { useReveal } from '../components/useReveal'
-import { chartOptions } from '../lib/chartOptions'
-import { catLabel } from '../lib/formato'
-import { useSorteos, useStats, useStatsPrize } from '../store/hooks'
-import type { Tema } from '../store/tipos'
+import { repartoDe } from '../lib/tendencias'
+import { useStats, useStatsPrize } from '../store/hooks'
 
 export const nombre = 'estadisticas'
 
@@ -31,15 +26,9 @@ const controlaRegion = () => ID_REGION
 const NOMBRES_FORMATO = { '2': '2 cifras', '5': '5 cifras' } as const
 const POSICIONES_FORMATO = { '2': ['Decenas', 'Unidades'], '5': ['Dec. millar', 'Millares', 'Centenas', 'Decenas', 'Unidades'] } as const
 const NOMBRES_PREMIO: Record<string, string> = { primero: '1ro', segundo: '2do', tercero: '3ro' }
-const CATEGORIAS_RADAR = ['dominical', 'miercolito', 'gordito'] as const
-const COLORES_RADAR: Record<string, [string, string]> = {
-  dominical: ['#ffd700', 'rgba(255,215,0,0.15)'],
-  miercolito: ['#34d399', 'rgba(52,211,153,0.15)'],
-  gordito: ['#ff4d4d', 'rgba(255,77,77,0.15)'],
-}
-const DIGITOS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
-
 const entradas = (f: Record<string, number> | undefined) => Object.entries(f ?? {}).map(([etiqueta, conteo]) => ({ etiqueta, conteo }))
+// El orden de las claves del objeto no sirve: el navegador pone delante «10», «11»… y detrás «01».
+const masSalidas = (f: Record<string, number> | undefined) => entradas(f).sort((a, b) => b.conteo - a.conteo || a.etiqueta.localeCompare(b.etiqueta)).slice(0, 10)
 
 /** Una `.card.reveal` con título e insignia opcional, como las repite la plantilla antigua. */
 function Tarjeta({ titulo, insignia, clase, children }: { titulo: string; insignia?: string; clase?: string; children: ReactNode }) {
@@ -53,88 +42,6 @@ function Tarjeta({ titulo, insignia, clase, children }: { titulo: string; insign
       {children}
     </div>
   )
-}
-
-const opcionesRadar = (tema: Tema): ChartOptions => {
-  const base = chartOptions(tema)
-  const claro = tema === 'light'
-  const texto = claro ? '#5c554a' : '#8a8693'
-  const rejilla = claro ? 'rgba(139,105,20,0.1)' : 'rgba(212,175,55,0.08)'
-  return {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: { position: 'bottom', labels: { color: texto, font: { family: 'DM Sans', size: 11 }, boxWidth: 12, padding: 16 } },
-      tooltip: { ...base.plugins?.tooltip, callbacks: { label: (c) => `${c.dataset.label}: ${(c.raw as number).toFixed(1)}%` } },
-    },
-    scales: { r: { angleLines: { color: rejilla }, grid: { color: rejilla }, pointLabels: { color: texto, font: { family: 'DM Sans', size: 11 } }, ticks: { display: false }, beginAtZero: true } },
-  } as ChartOptions
-}
-
-function Radar({ porCategoria }: { porCategoria: Stats['by_category'] }) {
-  const datos = useCallback((): ChartData => {
-    const disponibles = CATEGORIAS_RADAR.filter((c) => porCategoria[c]?.digit_frequency)
-    return {
-      labels: DIGITOS.map((d) => `Dígito ${d}`),
-      datasets: disponibles.map((c) => {
-        const df = porCategoria[c]!.digit_frequency
-        const total = Object.values(df).reduce((a, b) => a + b, 0) || 1
-        const [borde, fondo] = COLORES_RADAR[c]!
-        return { label: catLabel(c), data: DIGITOS.map((d) => ((df[d] || 0) / total) * 100), borderColor: borde, backgroundColor: fondo, borderWidth: 2, pointRadius: 4, pointHoverRadius: 7, pointBackgroundColor: borde }
-      }),
-    }
-  }, [porCategoria])
-  if (!CATEGORIAS_RADAR.some((c) => porCategoria[c]?.digit_frequency)) return null
-  return <Chart type="radar" datos={datos} opciones={opcionesRadar} altura={380} etiqueta="Gráfico radar comparación por categoría" />
-}
-
-const opcionesDispersion = (tema: Tema): ChartOptions => {
-  const claro = tema === 'light'
-  const texto = claro ? '#5c554a' : '#8a8693'
-  const tenue = claro ? '#9a9189' : '#4a4656'
-  const rejilla = claro ? 'rgba(139,105,20,0.08)' : 'rgba(212,175,55,0.06)'
-  const base = chartOptions(tema, false)
-  const eje = (titulo: string) => ({ title: { display: true, text: titulo, color: texto, font: { family: 'DM Sans', size: 12 } }, ticks: { color: tenue, font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: rejilla } })
-  return {
-    responsive: true,
-    maintainAspectRatio: false,
-    plugins: {
-      legend: { display: false },
-      tooltip: {
-        ...base.plugins?.tooltip,
-        callbacks: {
-          label: (c) => {
-            // Los premios se muestran como llegan (principio 7): sin rellenar con ceros el número ya convertido.
-            const p = c.raw as { primero: string; segundo: string }
-            return `1ro: ${p.primero} — 2do: ${p.segundo}`
-          },
-        },
-      },
-    },
-    scales: { x: eje('1er Premio'), y: eje('2do Premio') },
-  } as ChartOptions
-}
-
-function Dispersion({ sorteos }: { sorteos: Sorteo[] }) {
-  const puntos = useMemo(() => sorteos.slice(0, 500).filter((s) => (s.primero || '').length === 4 && (s.segundo || '').length === 4).map((s) => ({ x: parseInt(s.primero) || 0, y: parseInt(s.segundo) || 0, primero: s.primero, segundo: s.segundo })), [sorteos])
-  const datos = useCallback(
-    (tema: Tema): ChartData => ({
-      datasets: [
-        {
-          label: '1er vs 2do Premio',
-          data: puntos,
-          backgroundColor: tema === 'light' ? 'rgba(184,134,11,0.35)' : 'rgba(255,215,0,0.3)',
-          borderColor: tema === 'light' ? 'rgba(184,134,11,0.6)' : 'rgba(255,215,0,0.5)',
-          borderWidth: 1,
-          pointRadius: 3,
-          pointHoverRadius: 6,
-        },
-      ],
-    }),
-    [puntos],
-  )
-  if (puntos.length === 0) return null
-  return <Chart type="scatter" datos={datos} opciones={opcionesDispersion} altura={380} etiqueta="Gráfico de dispersión correlación premios" />
 }
 
 function FormatoUno({ ancho, d }: { ancho: '2' | '5'; d: FormatoPremio | undefined }) {
@@ -177,7 +84,6 @@ function FormatoUno({ ancho, d }: { ancho: '2' | '5'; d: FormatoPremio | undefin
 
 export function Componente() {
   const stats = useStats()
-  const sorteos = useSorteos()
   const [premio, elegirPremio] = useStatsPrize()
   const revelar = useReveal()
 
@@ -195,73 +101,63 @@ export function Componente() {
   }
 
   const pd = (stats.prizes?.[premio] ?? {}) as Partial<EstadisticasPremio>
-  const df = pd.digit_frequency || stats.digit_frequency || {}
-  const ldp = pd.last_digit_pairs || stats.last_digit_pairs || {}
-  const hc = pd.hot_cold || stats.hot_cold || { hot: [], cold: [] }
+  const reparto = repartoDe(pd.digit_frequency || stats.digit_frequency || {})
+  const terminaciones = masSalidas(pd.last_digit_pairs || stats.last_digit_pairs)
+  const repetidos = (pd.hot_cold || stats.hot_cold)?.hot ?? []
   const series = stats.series_folio?.series ?? []
   const letras = stats.letras ?? []
   const formatos = stats.formatos ?? {}
+  // Cada número de 4 cifras aporta 4 dígitos y una de las 100 terminaciones.
+  const esperadas = reparto ? Math.round(reparto.total / 4 / 100) : 0
 
   return (
     <>
       {pestañas}
       <div id={ID_REGION} role="region" aria-label="Estadísticas del premio elegido">
-        <div className="grid-2">
-          <Tarjeta titulo="Frecuencia de Dígitos" insignia="0–9" clase="badge-gold">
-            <div className="bar-chart" role="img" aria-label="Frecuencia de dígitos 0-9">
-              <Barras datos={entradas(df)} clase="gold" />
+        <Tarjeta titulo="Reparto de dígitos" insignia="Todo el historial" clase="badge-gold">
+          {reparto ? <RepartoDigitos r={reparto} periodo="todo el historial" /> : <p className="tend-nota">Aún no hay datos suficientes.</p>}
+        </Tarjeta>
+        <div className="grid-2 stats-listas">
+          <Tarjeta titulo="Terminaciones que más han salido" insignia="Últimos 2 dígitos" clase="badge-green">
+            {reparto && <p className="tend-nota">{`Lo normal sería que cada terminación hubiera salido unas ${esperadas} veces. Es esperable que algunas salgan algo más.`}</p>}
+            <div className="bar-chart" role="img" aria-label="Terminaciones que más han salido">
+              <Barras datos={terminaciones} clase="green" />
             </div>
           </Tarjeta>
-          <Tarjeta titulo="Terminaciones Populares" insignia="Últimos 2 dígitos" clase="badge-gold">
-            <div className="bar-chart" role="img" aria-label="Terminaciones más populares">
-              <Barras datos={entradas(ldp).slice(0, 12)} clase="green" />
-            </div>
-          </Tarjeta>
-        </div>
-        <div className="grid-2">
-          <Tarjeta titulo="Números Calientes" insignia="Hot" clase="badge-hot">
-            <div className="bar-chart" role="img" aria-label="Números más frecuentes">
-              <Barras datos={(hc.hot ?? []).map((h) => ({ etiqueta: h.number, conteo: h.count }))} clase="hot" />
-            </div>
-          </Tarjeta>
-          <Tarjeta titulo="Números Fríos" insignia="Cold" clase="badge-cold">
-            <div className="bar-chart" role="img" aria-label="Números menos frecuentes">
-              <Barras datos={(hc.cold ?? []).map((h) => ({ etiqueta: h.number, conteo: h.count }))} clase="cold" />
+          <Tarjeta titulo="Números que más se han repetido" insignia="4 cifras" clase="badge-hot">
+            <p className="tend-nota">Con 10.000 números posibles, algunos se repiten por azar. Haber salido antes no los hace más probables.</p>
+            <div className="bar-chart" role="img" aria-label="Números que más se han repetido">
+              <Barras datos={repetidos.map((h) => ({ etiqueta: h.number, conteo: h.count }))} clase="hot" />
             </div>
           </Tarjeta>
         </div>
       </div>
-      <div className="grid-2">
-        <Tarjeta titulo="Series Más Frecuentes">
-          <div className="bar-chart" role="img" aria-label="Series más frecuentes">
-            <Barras datos={series.map((s) => ({ etiqueta: s.value, conteo: s.count }))} clase="gold" />
+      <details className="mas-datos">
+        <summary>Más datos: series, letras y premios de 2 y 5 cifras</summary>
+        <div className="grid-2">
+          <Tarjeta titulo="Series Más Frecuentes">
+            <div className="bar-chart" role="img" aria-label="Series más frecuentes">
+              <Barras datos={series.map((s) => ({ etiqueta: s.value, conteo: s.count }))} clase="gold" />
+            </div>
+          </Tarjeta>
+          <Tarjeta titulo="Letras Más Frecuentes">
+            <div className="bar-chart" role="img" aria-label="Letras más frecuentes">
+              <Barras datos={letras.map((l) => ({ etiqueta: l.letra, conteo: l.count }))} clase="green" />
+            </div>
+          </Tarjeta>
+        </div>
+        <div className="card reveal" ref={revelar}>
+          <div className="card-header">
+            <h3 className="card-title">Premios de Otros Formatos</h3>
+            <span className="card-badge badge-purple">2 y 5 cifras</span>
           </div>
-        </Tarjeta>
-        <Tarjeta titulo="Letras Más Frecuentes">
-          <div className="bar-chart" role="img" aria-label="Letras más frecuentes">
-            <Barras datos={letras.map((l) => ({ etiqueta: l.letra, conteo: l.count }))} clase="green" />
+          <p className="section-subtitle">El 2º y 3º del Gordito (y el Miercolito de 1962–1966) son de 2 cifras; el Extraordinario es de 5. Se analizan aparte para no distorsionar las estadísticas de 4 cifras.</p>
+          <div className="grid-2">
+            <FormatoUno ancho="2" d={formatos['2']} />
+            <FormatoUno ancho="5" d={formatos['5']} />
           </div>
-        </Tarjeta>
-      </div>
-      <div className="grid-2">
-        <Tarjeta titulo="Comparación por Categoría" insignia="Radar" clase="badge-purple">
-          <Radar porCategoria={stats.by_category ?? {}} />
-        </Tarjeta>
-        <Tarjeta titulo="Correlación 1er vs 2do Premio" insignia="Scatter" clase="badge-green">
-          <Dispersion sorteos={sorteos} />
-        </Tarjeta>
-      </div>
-      <div className="card reveal" ref={revelar}>
-        <div className="card-header">
-          <h3 className="card-title">Premios de Otros Formatos</h3>
-          <span className="card-badge badge-purple">2 y 5 cifras</span>
         </div>
-        <p className="section-subtitle">El 2º y 3º del Gordito (y el Miercolito de 1962–1966) son de 2 cifras; el Extraordinario es de 5. Se analizan aparte para no distorsionar las estadísticas de 4 cifras.</p>
-        <div className="grid-2">
-          <FormatoUno ancho="2" d={formatos['2']} />
-          <FormatoUno ancho="5" d={formatos['5']} />
-        </div>
-      </div>
+      </details>
     </>
   )
 }

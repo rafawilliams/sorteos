@@ -1,7 +1,7 @@
 ---
 author: rafawilliams
 branch: feat/tendencias-claras
-status: in-progress
+status: done
 ---
 # Tendencias que se entienden
 
@@ -27,4 +27,4 @@ El dueño: «la sección de tendencias no se entiende». La sección responde ah
 - `npm run typecheck` limpio; Vitest 47 archivos, 1235 pruebas; `npm run build` correcto.
 
 ## Next
-Abrir el PR.
+Nada: fusionado en el PR #79.
