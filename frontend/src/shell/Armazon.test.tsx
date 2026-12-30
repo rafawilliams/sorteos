@@ -129,7 +129,7 @@ describe('armazón: estructura', () => {
   it('el subtítulo de Seguimiento resalta «antes» y el de Gaps conserva las comillas', async () => {
     await montar()
     expect(seccion('seguimiento').querySelector('.section-subtitle strong')!.textContent).toBe('antes')
-    expect(texto(seccion('gaps').querySelector('.section-subtitle'))).toContain('están "vencidos"')
+    expect(texto(seccion('gaps').querySelector('.section-subtitle'))).toContain('Una espera larga no los hace más probables')
   })
 
   it('al empezar solo Predicciones está activa', async () => {

@@ -93,7 +93,7 @@ describe('con datos', () => {
     montar()
     const analizados = (await screen.findByText('Sorteos Analizados')).previousElementSibling!
     expect(analizados.textContent).toBe(CON_NUMEROS.total_sorteos.toLocaleString())
-    const vencidos = screen.getByText('Números "Vencidos"').previousElementSibling!
+    const vencidos = screen.getByText('Con Espera Larga').previousElementSibling!
     expect(vencidos.textContent).toBe(String(CON_NUMEROS.overdue_numbers.length))
   })
 
@@ -101,13 +101,13 @@ describe('con datos', () => {
     const num = (n: string) => ({ number: n, gap: 1, avg_gap: 1, ratio: 1.2, count: 5 })
     control.getGaps.mockResolvedValue(ok({ ...CON_NUMEROS, overdue_numbers: [num('1111'), num('2222')], ontime_numbers: [num('3333'), num('4444'), num('5555')] }))
     montar()
-    const vencidos = (await screen.findByText('Números "Vencidos"')).previousElementSibling!
+    const vencidos = (await screen.findByText('Con Espera Larga')).previousElementSibling!
     expect(vencidos.textContent).toBe('2')
   })
 
   it('la tabla de números vencidos trae número, gaps, ratio, total y barra', async () => {
     montar()
-    const tabla = (await screen.findByRole('table', { name: /números vencidos/i })) as HTMLElement
+    const tabla = (await screen.findByRole('table', { name: /números con espera larga/i })) as HTMLElement
     const g = CON_NUMEROS.overdue_numbers[0]!
     const fila = within(tabla).getByText(g.number).closest('tr')!
     const celdas = within(fila).getAllByRole('cell').map((c) => c.textContent)
@@ -141,7 +141,7 @@ describe('con datos', () => {
 
   it('lista TODAS las terminaciones vencidas con su gap y su ratio', async () => {
     montar()
-    const titulo = await screen.findByRole('heading', { name: 'Terminaciones Vencidas' })
+    const titulo = await screen.findByRole('heading', { name: 'Terminaciones con Espera Larga' })
     const tarjeta = titulo.closest('.card') as HTMLElement
     for (const e of CON_NUMEROS.overdue_endings) {
       expect(within(tarjeta).getAllByText(e.ending).length).toBeGreaterThan(0)
@@ -171,7 +171,7 @@ describe('con datos', () => {
 
   it('las tarjetas se hacen visibles (no se quedan en blanco)', async () => {
     montar()
-    const titulo = await screen.findByRole('heading', { name: 'Números Vencidos' })
+    const titulo = await screen.findByRole('heading', { name: 'Números con Espera Larga' })
     expect(titulo.closest('.card')).toHaveClass('reveal', 'visible')
   })
 })
@@ -182,10 +182,10 @@ describe('vacío', () => {
   // Como app.js: sin números no hay mensaje, solo la tabla con su cabecera y los contenedores vacíos.
   it('sin números vencidos conserva la tabla con su cabecera y sin filas', async () => {
     montar()
-    const tabla = await screen.findByRole('table', { name: /números vencidos/i })
+    const tabla = await screen.findByRole('table', { name: /números con espera larga/i })
     expect(within(tabla).getAllByRole('columnheader')).toHaveLength(6)
     expect(tabla.querySelectorAll('tbody tr')).toHaveLength(0)
-    const vencidos = screen.getByText('Números "Vencidos"').previousElementSibling!
+    const vencidos = screen.getByText('Con Espera Larga').previousElementSibling!
     expect(vencidos.textContent).toBe('0')
   })
 
@@ -194,7 +194,7 @@ describe('vacío', () => {
     montar()
     const recientes = (await screen.findByRole('heading', { name: 'Números Recientes' })).closest('.card') as HTMLElement
     expect(within(recientes).queryByText(/gap:/)).toBeNull()
-    const terminaciones = screen.getByRole('heading', { name: 'Terminaciones Vencidas' }).closest('.card') as HTMLElement
+    const terminaciones = screen.getByRole('heading', { name: 'Terminaciones con Espera Larga' }).closest('.card') as HTMLElement
     expect(within(terminaciones).queryByText(/^Gap: /)).toBeNull()
   })
 })

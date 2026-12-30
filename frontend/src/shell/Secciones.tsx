@@ -138,7 +138,7 @@ export function Secciones() {
       </Seccion>
 
       <Seccion id="gaps">
-        <Titulo titulo="Análisis de Gaps">¿Cuántos sorteos llevan sin aparecer los números más populares? Los números con gap alto respecto a su promedio están "vencidos".</Titulo>
+        <Titulo titulo="Análisis de Gaps">¿Cuántos sorteos llevan sin aparecer los números que más han salido? Una espera larga no los hace más probables: cada sorteo es independiente.</Titulo>
         <Gaps.Componente />
       </Seccion>
 
