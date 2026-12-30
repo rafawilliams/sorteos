@@ -56,20 +56,20 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals())
 
 describe('barra de pestañas: marcado', () => {
-  it('es una lista de pestañas vertical con nombre y las 14 secciones', () => {
+  it('es una lista de pestañas vertical con nombre y las 15 secciones', () => {
     montar()
     expect(screen.getByRole('tablist', { name: 'Secciones principales' })).toBe(nav())
     expect(nav()).toHaveAttribute('aria-orientation', 'vertical')
     expect(nav()).toHaveClass('nav-tabs')
-    expect(within(nav()).getAllByRole('tab')).toHaveLength(14)
+    expect(within(nav()).getAllByRole('tab')).toHaveLength(15)
   })
 
-  it('las pestañas son las 14 del Store, en su orden y con los textos de la plantilla antigua', () => {
+  it('las pestañas son las 15 del Store, en su orden y con los textos de la plantilla antigua', () => {
     montar()
     expect(PESTANAS_PRINCIPALES.map((p) => p.id)).toEqual([...TABS])
     expect(within(nav()).getAllByRole('tab').map((t) => t.textContent)).toEqual([
       '★ Predicciones', 'Decenas', 'Terminaciones', 'Resultados', 'Estadísticas', 'Tendencias', 'Análisis',
-      '⚖ Comparador', '⏳ Gaps', '🎰 Simulador', '⭐ Mis Números', '📅 Mensual', 'Precisión', '🎯 Seguimiento',
+      '⚖ Comparador', '⏳ Gaps', '🎰 Simulador', '⭐ Mis Números', '🎟 Mis Jugadas', '📅 Mensual', 'Precisión', '🎯 Seguimiento',
     ])
   })
 

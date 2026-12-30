@@ -29,6 +29,7 @@ const TITULOS: Record<string, string> = {
   gaps: 'Análisis de Gaps',
   simulador: 'Simulador: ¿Cuánto habría ganado?',
   favoritos: 'Mis Números Favoritos',
+  jugadas: 'Mis Jugadas',
   mensual: 'Recomendación Mensual',
   seguimiento: 'Seguimiento de Recomendaciones',
   precision: 'Precisión Histórica',
@@ -104,9 +105,9 @@ describe('armazón: estructura', () => {
     expect(principal.style.outlineStyle).toBe('none')
   })
 
-  it('hay 14 pestañas y 14 secciones: cada sección es el panel de su pestaña', async () => {
+  it('hay 15 pestañas y 15 secciones: cada sección es el panel de su pestaña', async () => {
     await montar()
-    expect(within(screen.getByRole('tablist', { name: 'Secciones principales' })).getAllByRole('tab')).toHaveLength(14)
+    expect(within(screen.getByRole('tablist', { name: 'Secciones principales' })).getAllByRole('tab')).toHaveLength(15)
     for (const id of TABS) {
       const panel = seccion(id)
       expect(panel).toHaveAttribute('role', 'tabpanel')
@@ -145,9 +146,9 @@ describe('armazón: estructura', () => {
     expect(Array.from(document.querySelectorAll('.section.active')).map((s) => s.id)).toEqual(['sec-precision'])
   })
 
-  it('las 14 secciones están montadas desde el principio, aunque solo se vea una', async () => {
+  it('las 15 secciones están montadas desde el principio, aunque solo se vea una', async () => {
     await montar()
-    expect(document.querySelectorAll('section.section')).toHaveLength(14)
+    expect(document.querySelectorAll('section.section')).toHaveLength(15)
     expect(seccion('decenas').querySelector('.decena-card')).not.toBeNull() // Decenas ya tiene su contenido aunque esté oculta
   })
 

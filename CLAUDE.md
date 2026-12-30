@@ -90,15 +90,17 @@ The DB keeps prizes **as published by the source — do not pad them in the DB**
 
 React 19 + TypeScript SPA built with Vite into `static/dist/app.js` (gitignored: run `npm --prefix frontend ci && npm --prefix frontend run build`; without it the page shows how to build it). `templates/index.html` only serves `<div id="root">`, the toast element and the build script; everything else is React (`frontend/src/main.tsx` → `shell/Armazon.tsx`). Spec: `02-DOCS/wiki/sdd/specs/frontend-react.md`.
 - `store/reactStore.ts` — the `Store` (contract in `store/tipos.ts`): `sorteos`, `stats` (`null` until `/api/stats` arrives; a body without numeric `total_sorteos` never replaces it), `useML`, `prize`, `statsPrize`, `theme`, `activeTab`, `ready`, `errorSorteos`, `simulacion`. Two-phase load (draws, then stats with a 180 000 ms limit and 3 retries), one load at a time. Components read it with the hooks in `store/hooks.ts`.
-- `shell/` — `Armazon` (layout), `Tabs` (14-tab vertical bar + side menu with focus/Escape/inert handling), `Cabecera`/`Marco` (skip link, theme button, header, footer), `Actualizar` (update button: token in `sessionStorage`, errors always the server's public text or a generic one), `Secciones` (one `<section>` per tab: title + `tabs/<Tab>.tsx`).
+- `shell/` — `Armazon` (layout), `Tabs` (15-tab vertical bar + side menu with focus/Escape/inert handling), `Cabecera`/`Marco` (skip link, theme button, header, footer), `Actualizar` (update button: token in `sessionStorage`, errors always the server's public text or a generic one), `Secciones` (one `<section>` per tab: title + `tabs/<Tab>.tsx`).
 - `tabs/` — one component per section; `components/` — `Tablist`, `Chart` (Chart.js bundled, destroyed/recreated on theme change), `Balls`, `Barras`, etc.; `lib/` — pure helpers; `api/` — typed client (opaque error messages).
 - Tests: `npm --prefix frontend test -- --run` (Vitest + Testing Library), `npm --prefix frontend run typecheck`.
+
+**Mis Jugadas** (spec `02-DOCS/wiki/sdd/specs/mis-jugadas.md`): chances only, frontend only (`lib/jugadas.ts`, `tabs/Jugadas.tsx`), kept in `localStorage['lp_jugadas']` (money in cents). A chance costs B/.0.25 and pays 14 / 3 / 2 when the number matches the last 2 digits of the 1st/2nd/3rd prize of the draw on that date (confirmed by the owner; do not change from web sources).
 
 **Theming**: CSS variables with `[data-theme="light"]` overrides; the Store sets `data-theme` on `<html>` and persists it in localStorage. Charts take their colors from `lib/chartOptions.ts` (`chartOptions(tema)`), keyed by the theme.
 
 **Accessibility**: ARIA roles on all interactive elements, keyboard navigation (Arrow keys, Home, End in every `Tablist`), skip-link, `focus-visible` styles, the rest of the page is `inert` while the side menu is open.
 
-**Sections** are tab-navigated: Predicciones, Decenas, Terminaciones, Resultados, Estadísticas, Tendencias, Análisis, Comparador, Gaps, Simulador, Mis Números, Mensual, Precisión, Seguimiento.
+**Sections** are tab-navigated: Predicciones, Decenas, Terminaciones, Resultados, Estadísticas, Tendencias, Análisis, Comparador, Gaps, Simulador, Mis Números, Mis Jugadas, Mensual, Precisión, Seguimiento.
 
 ## Key Conventions
 
