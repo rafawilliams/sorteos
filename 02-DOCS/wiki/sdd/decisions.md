@@ -212,3 +212,10 @@ Options    — (a) la web calcula el premio; (b) marca el acierto y el monto se 
 Decision   — (a): 14 / 3 / 2 por chance de B/.0.25, monto corregible a mano, guardado en el navegador.
 Why        — Solo hay que anotar la jugada; no toca el servidor ni la base de datos.
 Estado     — aprobada por el dueño el 2026-12-29.
+
+## 2026-12-30 — Mensual deja de recomendar números  (feature: mensual-claro)
+Context    — Con los datos desde 1995, ninguna de las 480 comparaciones (dígito × posición × mes) sale del margen del azar; los 5 recomendados para enero nunca habían salido en enero.
+Options    — (a) veredicto frente al azar y terminaciones del mes; (b) conservar las recomendaciones con un aviso.
+Decision   — (a). Se quitan recomendaciones, tabla de ventaja, gráfico y las 12 tarjetas. El servidor no cambia.
+Why        — Mostrar «×1.93 azar» sugiere una ventaja que no existe.
+Estado     — aprobada por el dueño el 2026-12-30.
