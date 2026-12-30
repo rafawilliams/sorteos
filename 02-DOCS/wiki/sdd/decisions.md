@@ -219,3 +219,10 @@ Options    — (a) veredicto frente al azar y terminaciones del mes; (b) conserv
 Decision   — (a). Se quitan recomendaciones, tabla de ventaja, gráfico y las 12 tarjetas. El servidor no cambia.
 Why        — Mostrar «×1.93 azar» sugiere una ventaja que no existe.
 Estado     — aprobada por el dueño el 2026-12-30.
+
+## 2026-12-30 — ¿Gané?: consulta de chances y billetes  (feature: gane)
+Context    — El dueño quiere revisar un chance o un billete contra un sorteo.
+Options    — (a) sección nueva de consulta; (b) billetes dentro de Mis Jugadas.
+Decision   — (a). Billetes solo de dominical y miercolito, sin premios por serie, folio o letras.
+Why        — No obliga a anotar. Gordito y extraordinario pagan con otra tabla.
+Estado     — aprobada por el dueño el 2026-12-30, con la tabla de `specs/gane.md`.

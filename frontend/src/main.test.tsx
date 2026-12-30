@@ -38,7 +38,7 @@ describe('main.tsx', () => {
     const raiz = document.getElementById('root')!
     expect(raiz.querySelector('.loader-wrap')).toBeNull()
     expect(raiz.querySelector('.app')).not.toBeNull()
-    expect(raiz.querySelectorAll('section.section')).toHaveLength(15)
+    expect(raiz.querySelectorAll('section.section')).toHaveLength(16)
     await waitFor(() => expect(fetchFalso.mock.calls.map((c) => c[0])).toEqual([URL_SORTEOS, URL_STATS]))
     await waitFor(() => expect(document.getElementById('lastUpdate')!.textContent).toMatch(/^Última actualización: /))
   })

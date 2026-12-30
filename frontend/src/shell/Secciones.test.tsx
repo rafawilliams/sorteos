@@ -53,7 +53,7 @@ describe('Secciones: un fallo queda dentro de su sección', () => {
     expect(screen.getAllByRole('alert')).toHaveLength(1)
     expect(within(document.getElementById('sec-estadisticas')!).getByRole('heading', { name: 'Estadísticas Generales' })).toBeInTheDocument()
     expect(document.getElementById('sec-estadisticas')!.querySelectorAll('.bar-row').length).toBeGreaterThan(0)
-    expect(document.querySelectorAll('section.section')).toHaveLength(15)
+    expect(document.querySelectorAll('section.section')).toHaveLength(16)
   })
 
   it('el detalle del fallo va a la consola con el nombre de la sección', async () => {
