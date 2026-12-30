@@ -408,3 +408,10 @@ tbody tr{transition:background .2s}tbody tr:hover{background:rgba(212,175,55,0.0
 .gane-sorteo{min-width:220px}
 .gane-total{font-size:1.3rem;font-weight:700}
 .gane-aciertos{list-style:none;padding:0;margin:8px 0 0;color:var(--text-secondary)}
+
+/* Seguimiento: el resumen cabe en el móvil sin desplazarse de lado. */
+@media (max-width:560px){
+  .seg-resumen table{min-width:0;width:100%}
+  .seg-resumen th,.seg-resumen td{padding:10px 6px;white-space:normal;letter-spacing:0}
+  .seg-resumen th{font-size:0.6rem;text-transform:none}
+}
