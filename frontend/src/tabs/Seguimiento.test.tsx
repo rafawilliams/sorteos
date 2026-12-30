@@ -430,6 +430,50 @@ describe('historial sorteo a sorteo', () => {
   })
 })
 
+describe('vista llana', () => {
+  const abrir = async (datos: Seguimiento = copia()) => {
+    control.getSeguimiento.mockResolvedValue(ok(datos))
+    montar()
+    await screen.findByRole('table', { name: 'Resumen frente al azar' })
+  }
+
+  it('empieza con la conclusión, el resumen de tres columnas y la fila del azar', async () => {
+    await abrir()
+    const tabla = screen.getByRole('table', { name: 'Resumen frente al azar' })
+    expect(within(tabla).getAllByRole('columnheader').map((c) => c.textContent)).toEqual(['Método', 'Terminaciones acertadas', 'Acertaron las 2 últimas', 'Número exacto'])
+    expect(filas(tabla).at(-1)).toHaveTextContent('Por puro azar')
+    expect(screen.getByText(/ningún método le gana al azar|Acierta más de lo normal|Aún no hay sorteos/, { selector: '.tend-veredicto' })).toBeInTheDocument()
+  })
+
+  it('las tablas y pesos de antes quedan plegados en «Más detalle»', async () => {
+    await abrir()
+    const detalle = screen.getByText('Más detalle: pesos, marcador completo e historial por método').closest('details')!
+    expect(detalle.open).toBe(false)
+    expect(within(detalle).getByRole('table', { name: 'Marcador acumulado por método' })).toBeInTheDocument()
+    expect(within(detalle).getByText('Sorteos comparados')).toBeInTheDocument()
+  })
+
+  it('cada pendiente enseña una sola recomendación y pliega el resto', async () => {
+    await abrir()
+    for (const tarjeta of region('Recomendaciones pendientes por categoría').querySelectorAll('.card')) {
+      expect(tarjeta.querySelectorAll(':scope > p > strong')).toHaveLength(1)
+      expect(tarjeta.querySelector('details')!.open).toBe(false)
+    }
+  })
+
+  it('el historial corto muestra 8 sorteos y deja ver todos', async () => {
+    const datos = copia()
+    datos.sin_registro = Array.from({ length: 10 }, (_, i) => ({ id: `x${i}`, fecha: `2020-01-${10 + i}`, cat: 'dominical' as const, primero: '1111', segundo: '', tercero: '', letra: '', serie: '', folio: '' }))
+    await abrir(datos)
+    const tabla = screen.getByRole('table', { name: 'Últimos sorteos' })
+    expect(filas(tabla)).toHaveLength(8)
+    const boton = screen.getByRole('button', { name: `Ver los ${datos.comparados.length + 10} sorteos` })
+    expect(boton).toHaveAttribute('aria-expanded', 'false')
+    fireEvent.click(boton)
+    expect(filas(tabla)).toHaveLength(datos.comparados.length + 10)
+  })
+})
+
 describe('error', () => {
   it('muestra el mensaje genérico, no deja contenido y reintenta con el botón', async () => {
     control.getSeguimiento.mockResolvedValueOnce({ ok: false, mensaje: 'Error del servidor' })

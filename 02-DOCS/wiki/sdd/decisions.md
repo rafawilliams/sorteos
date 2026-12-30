@@ -226,3 +226,9 @@ Options    — (a) sección nueva de consulta; (b) billetes dentro de Mis Jugada
 Decision   — (a). Billetes solo de dominical y miercolito, sin premios por serie, folio o letras.
 Why        — No obliga a anotar. Gordito y extraordinario pagan con otra tabla.
 Estado     — aprobada por el dueño el 2026-12-30, con la tabla de `specs/gane.md`.
+
+## 2026-12-30 — El marcador de Seguimiento se lee de un vistazo  (feature: seguimiento-claro)
+Context    — Siete columnas con jerga y sin conclusión.
+Options    — (a) conclusión y resumen de 3 columnas, lo demás plegado; (b) solo renombrar columnas.
+Decision   — (a). «Destaca» = al menos 2 aciertos y más de 2.5·√azar sobre lo esperado. Solo cambia la pantalla.
+Estado     — aprobada por el dueño el 2026-12-30.
