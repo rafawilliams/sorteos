@@ -6,7 +6,7 @@
  */
 import type { Premio, Sorteo, Stats } from '../api/types'
 
-/** Las 15 pestañas de la barra principal, con el `data-tab` que llevan en la plantilla. */
+/** Las 16 pestañas de la barra principal, con el `data-tab` que llevan en la plantilla. */
 export const TABS = [
   'predicciones',
   'decenas',
@@ -20,6 +20,7 @@ export const TABS = [
   'simulador',
   'favoritos',
   'jugadas',
+  'gane',
   'mensual',
   'precision',
   'seguimiento',

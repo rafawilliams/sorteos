@@ -403,3 +403,8 @@ tbody tr{transition:background .2s}tbody tr:hover{background:rgba(212,175,55,0.0
 .jug-acciones{display:flex;gap:8px}
 .jug-corregir{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}
 .jug-nota{color:var(--text-secondary);font-size:0.85rem}
+
+/* ¿Gané? */
+.gane-sorteo{min-width:220px}
+.gane-total{font-size:1.3rem;font-weight:700}
+.gane-aciertos{list-style:none;padding:0;margin:8px 0 0;color:var(--text-secondary)}

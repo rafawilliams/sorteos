@@ -2,14 +2,13 @@
 // navegador; el premio se calcula con los sorteos que la página ya tiene cargados.
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { catLabel, formatDate } from '../lib/formato'
-import { aJSON, CLAVE_JUGADAS, costo, crearJugada, evaluar, guardarJugadas, importar, leerJugadas, proximoSorteo, totales, type Jugada, type Puesto } from '../lib/jugadas'
+import { aJSON, CLAVE_JUGADAS, costo, crearJugada, dinero, evaluar, guardarJugadas, importar, leerJugadas, proximoSorteo, totales, type Jugada, type Puesto } from '../lib/jugadas'
 import { useErrorSorteos, useSorteos, useToast } from '../store/hooks'
 import type { Sorteo } from '../api/types'
 
 export const nombre = 'jugadas'
 
 const ORDINAL: Record<Puesto, string> = { 1: '1er', 2: '2do', 3: '3er' }
-const dinero = (centavos: number) => `B/.${(centavos / 100).toFixed(2)}`
 const conSigno = (centavos: number) => `${centavos > 0 ? '+' : centavos < 0 ? '−' : ''}${dinero(Math.abs(centavos))}`
 
 function Fila({ j, sorteos, onCorregir, onBorrar }: { j: Jugada; sorteos: Sorteo[]; onCorregir: (centavos: number) => void; onBorrar: () => void }) {

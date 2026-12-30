@@ -23,6 +23,8 @@ export type Resultado =
   | { estado: 'sin-sorteo' }
   | { estado: 'resuelta'; premios: Puesto[]; cobrado: number; corregido: boolean }
 
+export const dinero = (centavos: number) => `B/.${(centavos / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+
 export const costo = (j: Jugada) => j.chances * PRECIO_CHANCE
 
 export function evaluar(j: Jugada, sorteos: Sorteo[]): Resultado {

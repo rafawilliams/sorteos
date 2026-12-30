@@ -1,5 +1,5 @@
 // Barra de pestañas principal y menú lateral (spec frontend-react, T053). Equivale a `initTabs`, `activateNavTab`,
-// `initTablistKeyboard` e `initMenu` de static/app.js: 15 pestañas en una lista vertical con flechas, Inicio y Fin, y, con la
+// `initTablistKeyboard` e `initMenu` de static/app.js: 16 pestañas en una lista vertical con flechas, Inicio y Fin, y, con la
 // ventana estrecha, una barra escondida que abre el botón ☰, con fondo oscuro, foco bien devuelto, Escape y resto de la
 // página inerte. `Armazon` las compone; aquí cada pieza es independiente.
 import { useCallback, useEffect, useRef, useState } from 'react'
@@ -33,6 +33,7 @@ export const PESTANAS_PRINCIPALES: PestanaPrincipal[] = [
   { id: 'simulador', texto: '🎰 Simulador' },
   { id: 'favoritos', texto: '⭐ Mis Números' },
   { id: 'jugadas', texto: '🎟 Mis Jugadas' },
+  { id: 'gane', texto: '🏆 ¿Gané?' },
   { id: 'mensual', texto: '📅 Mensual' },
   { id: 'precision', texto: 'Precisión', clase: 'nav-tab-group' },
   { id: 'seguimiento', texto: '🎯 Seguimiento' },
@@ -130,7 +131,7 @@ export function FondoMenu({ abierto, onCerrar }: { abierto: boolean; onCerrar: (
   return <div className="menu-backdrop" id="menuBackdrop" hidden={!abierto} onClick={onCerrar} />
 }
 
-/** La lista vertical de las 15 secciones. */
+/** La lista vertical de las 16 secciones. */
 export function PestanasPrincipales({ abierto, alElegir }: { abierto: boolean; alElegir: (porTeclado: boolean) => void }) {
   const activa = useActiveTab()
   const elegir = useSetActiveTab()
