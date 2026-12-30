@@ -390,3 +390,16 @@ tbody tr{transition:background .2s}tbody tr:hover{background:rgba(212,175,55,0.0
 .mas-datos{margin-top:8px}
 .mas-datos>summary{cursor:pointer;padding:12px 0;color:var(--text-secondary);font-weight:600}
 .mas-datos>summary:focus-visible{outline:2px solid var(--border-strong);outline-offset:2px}
+
+/* Mis Jugadas */
+.jug-form,.jug-copia{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:20px}
+.jug-campo{display:flex;flex-direction:column;gap:4px;flex:1;min-width:140px;font-size:0.8rem;color:var(--text-secondary)}
+.jug-lista{list-style:none;padding:0;margin:0 0 20px}
+.jug-fila{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:12px}
+.jug-gano{border-left:4px solid #4ade80}
+.jug-datos{display:flex;gap:16px;align-items:center;flex:1;min-width:240px;color:var(--text-secondary)}
+.jug-numero{font-family:'JetBrains Mono';font-size:1.6rem;font-weight:700;color:var(--gold-400)}
+.jug-estado{flex:1;min-width:200px}
+.jug-acciones{display:flex;gap:8px}
+.jug-corregir{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:100%}
+.jug-nota{color:var(--text-secondary);font-size:0.85rem}

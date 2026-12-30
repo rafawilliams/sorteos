@@ -1,4 +1,4 @@
-// Las 14 secciones de la página (spec frontend-react, T055). Equivalen a los `<section>` de la plantilla antigua: cada una lleva su
+// Las 15 secciones de la página (spec frontend-react, T055). Equivalen a los `<section>` de la plantilla antigua: cada una lleva su
 // título y su subtítulo y, debajo, la pestaña de `tabs/`. Todas están montadas desde el principio y solo la activa se ve
 // (`.section.active` en style.css), como antes.
 import type { CSSProperties, ReactNode } from 'react'
@@ -12,6 +12,7 @@ import * as Decenas from '../tabs/Decenas'
 import * as Estadisticas from '../tabs/Estadisticas'
 import * as Favoritos from '../tabs/Favoritos'
 import * as Gaps from '../tabs/Gaps'
+import * as Jugadas from '../tabs/Jugadas'
 import * as Mensual from '../tabs/Mensual'
 import * as Precision from '../tabs/Precision'
 import * as Predicciones from '../tabs/Predicciones'
@@ -149,6 +150,11 @@ export function Secciones() {
       <Seccion id="favoritos">
         <Titulo titulo="Mis Números Favoritos">Guarda tus números y recibe alertas cuando salgan en los resultados o sean recomendados por el modelo.</Titulo>
         <Favoritos.Componente />
+      </Seccion>
+
+      <Seccion id="jugadas">
+        <Titulo titulo="Mis Jugadas">Anota tus chances y mira si ganaste y cómo vas entre lo gastado y lo cobrado.</Titulo>
+        <Jugadas.Componente />
       </Seccion>
 
       <Seccion id="mensual">

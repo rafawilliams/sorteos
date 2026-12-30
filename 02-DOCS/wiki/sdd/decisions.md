@@ -205,3 +205,10 @@ Options    — (a) comprobar el archivo al leer la caché; (b) un hilo que lo vi
 Decision   — (a).
 Why        — No añade hilos, dependencias ni un canal autenticado entre procesos; cuesta un `stat` por lectura de caché.
 Estado     — pedida por el dueño el 2026-12-26.
+
+## 2026-12-29 — La web calcula el premio de los chances jugados  (feature: mis-jugadas)
+Context    — El dueño juega sobre todo chances y quiere ver si ganó y cuánto lleva gastado y cobrado.
+Options    — (a) la web calcula el premio; (b) marca el acierto y el monto se escribe a mano; (c) libreta manual.
+Decision   — (a): 14 / 3 / 2 por chance de B/.0.25, monto corregible a mano, guardado en el navegador.
+Why        — Solo hay que anotar la jugada; no toca el servidor ni la base de datos.
+Estado     — aprobada por el dueño el 2026-12-29.
