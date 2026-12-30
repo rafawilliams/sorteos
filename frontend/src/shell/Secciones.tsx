@@ -158,7 +158,7 @@ export function Secciones() {
       </Seccion>
 
       <Seccion id="mensual">
-        <Titulo titulo="Recomendación Mensual">Análisis histórico por mes del año: descubre qué números, dígitos y terminaciones son más frecuentes en cada mes.</Titulo>
+        <Titulo titulo="Mes a Mes">¿Algún dígito sale más o menos de lo normal en cada mes del año?</Titulo>
         <Mensual.Componente />
       </Seccion>
 

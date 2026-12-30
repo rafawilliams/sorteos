@@ -30,7 +30,7 @@ const TITULOS: Record<string, string> = {
   simulador: 'Simulador: ¿Cuánto habría ganado?',
   favoritos: 'Mis Números Favoritos',
   jugadas: 'Mis Jugadas',
-  mensual: 'Recomendación Mensual',
+  mensual: 'Mes a Mes',
   seguimiento: 'Seguimiento de Recomendaciones',
   precision: 'Precisión Histórica',
 }
