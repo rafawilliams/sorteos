@@ -1,7 +1,7 @@
 ---
 author: rafawilliams
 branch: fix/seguimiento-comparaciones
-status: in-progress
+status: done
 ---
 # Seguimiento no compara contra sorteos ya conocidos
 

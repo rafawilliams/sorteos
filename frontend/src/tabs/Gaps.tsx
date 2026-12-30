@@ -21,7 +21,7 @@ function gravedad(ratio: number): string {
 function TablaVencidos({ numeros }: { numeros: GapNumero[] }) {
   return (
     <div style={{ overflowX: 'auto' }}>
-      <table className="heatmap-table" role="table" aria-label="Números vencidos">
+      <table className="heatmap-table" role="table" aria-label="Números con espera larga">
         <thead>
           <tr>
             <th>Número</th>
@@ -106,24 +106,24 @@ function Contenido({ datos }: { datos: Gaps }) {
           <div className="stat-value" style={{ color: '#f87171' }}>
             {datos.overdue_numbers.length}
           </div>
-          <div className="stat-label">Números "Vencidos"</div>
+          <div className="stat-label">Con Espera Larga</div>
         </div>
       </div>
 
       <div className="card reveal" ref={revelar}>
         <div className="card-header">
-          <h3 className="card-title">Números Vencidos</h3>
+          <h3 className="card-title">Números con Espera Larga</h3>
           <span className="card-badge badge-hot">Ratio &gt; 1</span>
         </div>
         <p style={{ color: 'var(--text-muted)', fontSize: '0.8rem', marginBottom: 12 }}>
-          Números frecuentes (5+ apariciones) cuyo gap actual supera su promedio histórico. <strong>Ratio</strong> = gap actual ÷ gap promedio.
+          Números frecuentes (5+ apariciones) cuyo gap actual supera su promedio histórico. <strong>Ratio</strong> = gap actual ÷ gap promedio. Es un dato del pasado, no una señal para jugarlos.
         </p>
         <TablaVencidos numeros={datos.overdue_numbers} />
       </div>
 
       <div className="card reveal" style={{ marginTop: 20 }} ref={revelar}>
         <div className="card-header">
-          <h3 className="card-title">Terminaciones Vencidas</h3>
+          <h3 className="card-title">Terminaciones con Espera Larga</h3>
           <span className="card-badge badge-hot">Ratio &gt; 1</span>
         </div>
         <TerminacionesVencidas terminaciones={datos.overdue_endings} />
