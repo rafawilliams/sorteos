@@ -124,7 +124,7 @@ describe('isla Decenas', () => {
 
   it('sin backtest dice que hay muy pocos sorteos', () => {
     montar(conDecenas({ dominical: decena({ backtest: null }) }))
-    expect(texto(tarjetas()[0]!.querySelectorAll('.decena-confidence')[1] ?? null)).toBe('ℹ Muy pocos sorteos desde 1995 para comprobarlo.')
+    expect(texto(tarjetas()[0]!.querySelectorAll('.decena-confidence')[1] ?? null)).toBe('ℹ Muy pocos sorteos desde 2000 para comprobarlo.')
   })
 
   it('lista los últimos 3 sorteos con su fecha formateada', () => {

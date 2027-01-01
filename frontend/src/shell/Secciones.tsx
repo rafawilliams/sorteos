@@ -64,7 +64,7 @@ function TarjetaMetodologia() {
       </div>
       <p style={ESTILO_PARRAFO_METODO}>
         Nuestro algoritmo analiza la <strong style={ESTILO_DORADO}>frecuencia de dígitos por posición</strong> para cada premio (1ro, 2do, 3ro), aplica <strong style={ESTILO_DORADO}>pesos de recencia</strong> (los sorteos más recientes tienen mayor
-        influencia), y ordena los 10.000 números por la <strong style={ESTILO_DORADO}>probabilidad exacta</strong> de sus dígitos, con el historial <strong style={ESTILO_DORADO}>desde 1995 hasta la fecha</strong>. La confianza indica cuántas veces más
+        influencia), y ordena los 10.000 números por la <strong style={ESTILO_DORADO}>probabilidad exacta</strong> de sus dígitos, con el historial <strong style={ESTILO_DORADO}>desde 2000 hasta la fecha</strong>. La confianza indica cuántas veces más
         probable es un número que uno al azar (×1.00 = azar).
         <br />
         <br />
@@ -88,7 +88,7 @@ export function Secciones() {
 
       <Seccion id="decenas">
         <Titulo titulo="Decena Recomendada">
-          Decena (penúltimo dígito) más frecuente tras el patrón de los últimos sorteos de cada categoría, contando los 3 premios desde 1995. Si el patrón tiene menos de 20 coincidencias, se usa la frecuencia general. Cada tarjeta muestra su prueba
+          Decena (penúltimo dígito) más frecuente tras el patrón de los últimos sorteos de cada categoría, contando los 3 premios desde 2000. Si el patrón tiene menos de 20 coincidencias, se usa la frecuencia general. Cada tarjeta muestra su prueba
           frente al azar: las decenas aciertan como el azar.
         </Titulo>
         <Decenas.Componente />

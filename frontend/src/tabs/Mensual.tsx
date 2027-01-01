@@ -30,7 +30,7 @@ function Mes({ perfil }: { perfil: PerfilMensual }) {
       <div className="card reveal" ref={revelarReparto}>
         <div className="card-header">
           <h3 className="card-title">{`¿${perfil.name} tiene algo especial?`}</h3>
-          <span className="card-badge badge-gold">{`${perfil.draws} sorteos desde 1995`}</span>
+          <span className="card-badge badge-gold">{`${perfil.draws} sorteos desde 2000`}</span>
         </div>
         <RepartoDigitos r={reparto} periodo={mes} />
       </div>

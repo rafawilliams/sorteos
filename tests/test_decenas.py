@@ -42,10 +42,10 @@ class TestPatronYMuestra:
         assert r["method"] == "frecuencia"
         assert r["match_count"] == 30                         # all draws
 
-    def test_only_draws_since_1995(self):
-        # Pre-1995 draws full of the current pattern 7-8-9 → 1: they must not count.
-        viejos = serie([7, 8, 9, 1] * 50, anio=1950)
-        nuevos = serie([d for d in range(10)] * 3, anio=2000)      # ends in 7-8-9
+    def test_only_draws_since_2000(self):
+        # Pre-2000 draws full of the current pattern 7-8-9 → 1: they must not count.
+        viejos = serie([7, 8, 9, 1] * 50, anio=1996)
+        nuevos = serie([d for d in range(10)] * 3, anio=2001)      # ends in 7-8-9
         r_con = E.decena_recommendation(nuevos + viejos, "dominical")
         r_sin = E.decena_recommendation(nuevos, "dominical")
         assert r_con == r_sin

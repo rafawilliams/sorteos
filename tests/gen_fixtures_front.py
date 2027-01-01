@@ -24,7 +24,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 SORTEOS_ESPERADOS = 600
 MAX_ELEMENTOS = 25
-POCOS_SORTEOS = 150          # menos de 230 desde 1995: los backtests de estadísticas salen None
+POCOS_SORTEOS = 150          # menos de 230 desde 2000: los backtests de estadísticas salen None
 ULTIMOS_SIN_COMPARAR = 12    # sorteos que se «esconden» para que Seguimiento tenga registros por comparar
 HOY_FIJO = date(2026, 1, 15)             # reloj de referencia: los fixtures no deben cambiar según el día
 AHORA_FIJO = datetime(2026, 1, 15, 12, 0)
@@ -227,6 +227,9 @@ def _con_modelo_sin_entrenar(app_module):
     original = app_module.predictor
 
     class SinEntrenar(type(original)):
+        def reload_if_changed(self):
+            return False
+
         def train(self, *args, **kwargs):
             return None
 
@@ -325,7 +328,7 @@ def generar(destino=DESTINO, contar=None):
 
         # Sin modelo entrenado la API devuelve `ml: {}`: otra forma de la misma respuesta.
         entrenado = app_module.predictor
-        app_module.predictor = SimpleNamespace(trained=False)
+        app_module.predictor = SimpleNamespace(trained=False, reload_if_changed=lambda: False)
         app_module._cache.clear()
         try:
             escritos.append(_guardar(destino, "backtesting_sin_modelo", _pedir(client, "/api/backtesting?last_n=500")))

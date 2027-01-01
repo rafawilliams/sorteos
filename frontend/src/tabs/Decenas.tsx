@@ -61,7 +61,7 @@ function Tarjeta({ cat, d }: { cat: string; d: DecenaCategoria }) {
     : `${d.match_count} sorteos coincidentes`
   const prueba = d.backtest
     ? `ℹ Prueba con los últimos ${d.backtest.sorteos} sorteos: la decena recomendada salió en algún premio el ${d.backtest.acierto_pct}% de las veces, frente al ${d.backtest.acierto_pct_azar}% del azar.`
-    : 'ℹ Muy pocos sorteos desde 1995 para comprobarlo.'
+    : 'ℹ Muy pocos sorteos desde 2000 para comprobarlo.'
 
   return (
     <div className="card reveal decena-card" ref={revelar}>
