@@ -862,7 +862,7 @@ def statistical_backtest(sorteos: list[dict], last_n: int = 500) -> dict:
 
 
 def construir_stats(sorteos: list[dict], recent: list[dict], ml_batch: dict,
-                    ml_info: dict, last_update: str) -> dict:
+                    ml_info: dict, last_update: str, cinco_cifras: set[str] = frozenset()) -> dict:
     """Build the complete `/api/stats` response payload from draws and ML batch output."""
     prizes = {prize: _prize_stats(sorteos, prize) for prize in ("primero", "segundo", "tercero")}
     all_cats = sorted(set(s.get("cat", "") for s in sorteos if s.get("cat")))
@@ -897,15 +897,18 @@ def construir_stats(sorteos: list[dict], recent: list[dict], ml_batch: dict,
         cat_nums = _extract_numbers(sorteos, cat_key, prize="primero")
         # Recommendations use every 4-digit prize: the three are drawn alike, and Seguimiento
         # scores them against all three.
-        reco_nums = (_extract_numbers(recent, cat_key, prize=None)
-                     or _extract_numbers(sorteos, cat_key, prize=None))
-        if cat_nums:
+        # Extraordinario draws 5-digit prizes: its few 4-digit ones say nothing, and the ML only knows 4.
+        cinco = cat_key in cinco_cifras
+        width = 5 if cinco else 4
+        reco_nums = (_extract_numbers(recent, cat_key, prize=None, width=width)
+                     or _extract_numbers(sorteos, cat_key, prize=None, width=width))
+        if cat_nums or cinco:
             stats_by_cat[cat_key] = {
                 "total": len(cat_nums),
                 "digit_frequency": digit_frequency(cat_nums),
                 "hot_cold": hot_cold(cat_nums),
-                "recommendations": number_recommendation(reco_nums),
-                "ml_recommendations": ml_cat_reco.get(cat_key, []),
+                "recommendations": number_recommendation(reco_nums, width=width),
+                "ml_recommendations": [] if cinco else ml_cat_reco.get(cat_key, []),
             }
 
     numbers = _extract_numbers(sorteos, prize="primero")

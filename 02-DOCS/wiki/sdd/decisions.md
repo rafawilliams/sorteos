@@ -240,3 +240,11 @@ Estado     — aprobada por el dueño el 2026-12-30.
 - **Decision:** `RECO_DATE_FROM = "2000-01-01"` para estadístico, terminaciones, decenas y Mes a Mes.
 - **Why:** lo pidió el dueño. Con unos 3,000 sorteos los números siguen cambiando poco y no aciertan más.
 - **Estado:** aprobada por el dueño.
+
+## 2027-01-01 — Extraordinario recomienda números de 5 cifras (feature: extraordinario-cinco-cifras)
+
+- **Context:** Predicciones calculaba extraordinario con sus premios de 4 cifras (1 desde 2000) y mostraba un 0911 con "×15 azar".
+- **Options:** calcular con los premios de 5 cifras, como Seguimiento; no mostrar números.
+- **Decision:** `by_category` usa 5 cifras para esa categoría, sin ML; la pantalla lo dice.
+- **Why:** misma regla en las dos pantallas. Con 235 premios el "×azar" sigue siendo sobre todo ruido.
+- **Estado:** aprobada por el dueño.

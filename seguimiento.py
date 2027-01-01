@@ -166,6 +166,12 @@ def cifras_categoria(cat_sorteos):
     return None
 
 
+def categorias_de_cinco(sorteos):
+    """Categories whose numbers have 5 digits (see `cifras_categoria`)."""
+    return {c for c in {s.get("cat") for s in sorteos}
+            if cifras_categoria([s for s in sorteos if s.get("cat") == c]) == 5}
+
+
 def _cifras_registro(metodos):
     """Digits of the numbers a record froze (4 if it froze none: the old default)."""
     return next((len(n) for r in metodos.values() for n in r.lista_numeros()), 4)
