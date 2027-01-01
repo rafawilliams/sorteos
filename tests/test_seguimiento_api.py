@@ -136,3 +136,7 @@ def test_recos_four_digit_categories_unchanged_by_extraordinario():
     solo = app_module._recos_por_categoria(SORTEOS, stats_by_cat, {}, {})
     con = app_module._recos_por_categoria(SORTEOS + EXTRA, stats_by_cat, {}, {})
     assert solo["gordito"] == con["gordito"]
+
+def test_categorias_de_cinco_cifras():
+    assert sg.categorias_de_cinco(SORTEOS + EXTRA) == {"extraordinario"}
+    assert sg.categorias_de_cinco(SORTEOS) == set()

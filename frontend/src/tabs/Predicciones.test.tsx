@@ -291,3 +291,22 @@ describe('isla Predicciones: accesibilidad del panel', () => {
     expect(panel.getAttribute('aria-labelledby')).toBe(screen.getByRole('tab', { name: 'Dominical' }).id)
   })
 })
+
+describe('isla Predicciones: extraordinario (5 cifras)', () => {
+  const sorteos: Sorteo[] = [{ ...SORTEOS[0]!, cat: 'extraordinario' }]
+  const stats = conStats({
+    by_category: { extraordinario: { ...Object.values(STATS.by_category)[0]!, recommendations: lista('54348', '44348'), ml_recommendations: [] } },
+  })
+
+  it('dice que son premios de 5 cifras', async () => {
+    montar({ stats, sorteos, useML: false })
+    await userEvent.click(categoria('Extraordinario'))
+    expect(texto(region())).toContain('Recomendaciones para cualquier premio de 5 cifras')
+  })
+
+  it('en modo ML explica que el modelo solo calcula 4 cifras', async () => {
+    montar({ stats, sorteos, useML: true })
+    await userEvent.click(categoria('Extraordinario'))
+    expect(texto(region())).toBe('El modelo ML solo calcula números de 4 cifras. Para esta categoría usa el modo Estadístico.')
+  })
+})

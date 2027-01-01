@@ -232,7 +232,7 @@ def _calcular_stats() -> tuple[dict, list[str]]:
 
     all_cats = sorted(set(s.get("cat", "") for s in sorteos if s.get("cat")))
     ml_batch = predictor.batch_predict(recent, categories=all_cats)
-    result = construir_stats(sorteos, recent, ml_batch, predictor.get_info(), get_last_update())
+    result = construir_stats(sorteos, recent, ml_batch, predictor.get_info(), get_last_update(), seguimiento.categorias_de_cinco(recent))
 
     # Freeze recommendations for each category's next draw (never breaks stats)
     hechos = _registrar_seguro(

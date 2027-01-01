@@ -133,8 +133,20 @@ class TestRecosTresPremios:
         vistos = []
         real = estadisticas.number_recommendation
         monkeypatch.setattr(estadisticas, "number_recommendation",
-                            lambda nums, top=5: vistos.append(list(nums)) or real(nums, top))
+                            lambda nums, top=5, width=4: vistos.append(list(nums)) or real(nums, top, width))
         recent = estadisticas._filter_recent(SAMPLE_DRAWS)
         estadisticas.construir_stats(SAMPLE_DRAWS, recent, {}, {"trained": False}, "2026-10-30")
         assert estadisticas._extract_numbers(recent, "dominical", prize=None) in vistos
         assert estadisticas._extract_numbers(recent, "miercolito", prize=None) in vistos
+
+
+def test_extraordinario_recomienda_numeros_de_cinco_cifras_sin_ml():
+    draws = [{"id": "2", "fecha": "2026-08-16", "cat": "extraordinario", "primero": "03997", "segundo": "14353", "tercero": "87686"},
+             {"id": "1", "fecha": "2026-04-19", "cat": "extraordinario", "primero": "0911", "segundo": "47253", "tercero": "85747"}]
+    ml = {"cat_reco": {"extraordinario": [{"number": "1234"}]}}
+    # con un premio suelto de 4 cifras, como en los datos reales, y sin ninguno
+    for sorteos in (draws, draws[:1]):
+        stats = estadisticas.construir_stats(sorteos, sorteos, ml, {}, "2026-08-16", {"extraordinario"})
+        cat = stats["by_category"]["extraordinario"]
+        assert [len(r["number"]) for r in cat["recommendations"]] == [5] * 5
+        assert cat["ml_recommendations"] == []

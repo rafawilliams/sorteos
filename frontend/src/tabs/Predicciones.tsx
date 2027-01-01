@@ -80,7 +80,10 @@ export function Componente() {
   const catValida = cat === 'all' || categorias.includes(cat) ? cat : 'all'
   const pestañasCategoria = [{ id: 'all', texto: 'Todos' }, ...categorias.map((c) => ({ id: c, texto: catLabel(c) }))]
   const recos = stats ? elegir(stats, ml, premio, catValida) : []
-  const para = catValida === 'all' ? PREMIOS.find((p) => p.id === premio)?.texto : 'cualquier premio de 4 cifras'
+  // Extraordinario trae números de 5 cifras, y el modelo ML no los calcula.
+  const porCategoria = catValida === 'all' ? undefined : stats?.by_category?.[catValida as keyof Stats['by_category']]
+  const cifras = porCategoria?.recommendations?.[0]?.number.length ?? 4
+  const para = catValida === 'all' ? PREMIOS.find((p) => p.id === premio)?.texto : `cualquier premio de ${cifras} cifras`
 
   return (
     <>
@@ -101,7 +104,9 @@ export function Componente() {
       ) : (
         <div id={ID_REGION} role="tabpanel" aria-labelledby={`recoCat-tab-${catValida}`} aria-live="polite">
           {recos.length === 0 ? (
-            <p style={{ color: 'var(--text-muted)', textAlign: 'center', padding: 40 }}>No hay suficientes datos para esta combinación.</p>
+            <p style={{ color: 'var(--text-muted)', textAlign: 'center', padding: 40 }}>
+              {ml && cifras === 5 ? 'El modelo ML solo calcula números de 4 cifras. Para esta categoría usa el modo Estadístico.' : 'No hay suficientes datos para esta combinación.'}
+            </p>
           ) : (
             <>
               <div style={{ marginBottom: 12, fontSize: '0.8rem', color: 'var(--text-muted)' }}>
