@@ -232,3 +232,11 @@ Context    — Siete columnas con jerga y sin conclusión.
 Options    — (a) conclusión y resumen de 3 columnas, lo demás plegado; (b) solo renombrar columnas.
 Decision   — (a). «Destaca» = al menos 2 aciertos y más de 2.5·√azar sobre lo esperado. Solo cambia la pantalla.
 Estado     — aprobada por el dueño el 2026-12-30.
+
+## 2027-01-01 — Las recomendaciones usan datos desde 2000 (feature: datos-desde-2000)
+
+- **Context:** los números del estadístico casi no cambiaban; usaba los sorteos desde 1995.
+- **Options:** dejar 1995 y explicarlo en pantalla; usar solo los últimos sorteos; empezar en 2000.
+- **Decision:** `RECO_DATE_FROM = "2000-01-01"` para estadístico, terminaciones, decenas y Mes a Mes.
+- **Why:** lo pidió el dueño. Con unos 3,000 sorteos los números siguen cambiando poco y no aciertan más.
+- **Estado:** aprobada por el dueño.

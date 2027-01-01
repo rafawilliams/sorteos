@@ -101,29 +101,29 @@
    },
    "ml_recommendations": [
     {
-     "confidence": 1.9,
-     "number": "9043",
-     "score": 210.4
+     "confidence": 1.1,
+     "number": "7385",
+     "score": 187.9
     },
     {
-     "confidence": 1.1,
-     "number": "3492",
-     "score": 187.2
+     "confidence": 1.0,
+     "number": "4891",
+     "score": 186.1
+    },
+    {
+     "confidence": 1.0,
+     "number": "3545",
+     "score": 185.3
     },
     {
      "confidence": 1.0,
      "number": "9221",
-     "score": 186.3
+     "score": 184.0
     },
     {
      "confidence": 1.0,
      "number": "5491",
-     "score": 185.7
-    },
-    {
-     "confidence": 1.9,
-     "number": "9042",
-     "score": 61.7
+     "score": 183.3
     }
    ],
    "recommendations": [
@@ -266,29 +266,29 @@
    },
    "ml_recommendations": [
     {
-     "confidence": 1.2,
+     "confidence": 1.1,
+     "number": "1121",
+     "score": 187.9
+    },
+    {
+     "confidence": 1.0,
      "number": "0100",
-     "score": 190.2
+     "score": 183.8
     },
     {
-     "confidence": 1.2,
-     "number": "5231",
-     "score": 189.4
+     "confidence": 0.9,
+     "number": "9481",
+     "score": 182.7
     },
     {
-     "confidence": 1.8,
-     "number": "0791",
-     "score": 61.4
+     "confidence": 1.3,
+     "number": "1772",
+     "score": 44.2
     },
     {
-     "confidence": 1.7,
-     "number": "0991",
-     "score": 54.9
-    },
-    {
-     "confidence": 1.6,
-     "number": "0392",
-     "score": 54.7
+     "confidence": 1.3,
+     "number": "1272",
+     "score": 43.8
     }
    ],
    "recommendations": [
@@ -432,28 +432,28 @@
    "ml_recommendations": [
     {
      "confidence": 1.2,
-     "number": "7489",
-     "score": 191.1
+     "number": "0916",
+     "score": 190.6
     },
     {
      "confidence": 1.1,
-     "number": "1143",
+     "number": "7935",
      "score": 188.0
     },
     {
      "confidence": 1.1,
-     "number": "6118",
-     "score": 187.4
-    },
-    {
-     "confidence": 1.0,
      "number": "0320",
-     "score": 185.7
+     "score": 185.9
     },
     {
-     "confidence": 0.8,
-     "number": "0916",
-     "score": 177.9
+     "confidence": 1.3,
+     "number": "5962",
+     "score": 43.0
+    },
+    {
+     "confidence": 1.2,
+     "number": "9967",
+     "score": 42.6
     }
    ],
    "recommendations": [
@@ -596,29 +596,29 @@
    },
    "ml_recommendations": [
     {
-     "confidence": 1.8,
-     "number": "9143",
-     "score": 211.0
-    },
-    {
-     "confidence": 1.5,
-     "number": "9648",
-     "score": 200.3
+     "confidence": 1.2,
+     "number": "9874",
+     "score": 189.5
     },
     {
      "confidence": 1.1,
-     "number": "3111",
-     "score": 187.7
+     "number": "2804",
+     "score": 187.1
     },
     {
-     "confidence": 2.0,
-     "number": "6243",
-     "score": 64.9
+     "confidence": 1.0,
+     "number": "1924",
+     "score": 184.5
     },
     {
-     "confidence": 2.0,
-     "number": "6145",
-     "score": 64.7
+     "confidence": 1.0,
+     "number": "9977",
+     "score": 183.7
+    },
+    {
+     "confidence": 1.2,
+     "number": "9849",
+     "score": 42.2
     }
    ],
    "recommendations": [
@@ -1651,64 +1651,64 @@
    "backtest": null,
    "ml_recommendations": [
     {
-     "confidence": 1.54,
-     "ending": "42",
-     "lift": 1.54,
-     "score": 154.0
+     "confidence": 1.1,
+     "ending": "15",
+     "lift": 1.1,
+     "score": 110.3
     },
     {
-     "confidence": 1.53,
-     "ending": "43",
-     "lift": 1.53,
-     "score": 152.7
+     "confidence": 1.08,
+     "ending": "10",
+     "lift": 1.08,
+     "score": 108.4
     },
     {
-     "confidence": 1.5,
+     "confidence": 1.08,
+     "ending": "95",
+     "lift": 1.08,
+     "score": 108.1
+    },
+    {
+     "confidence": 1.08,
      "ending": "45",
-     "lift": 1.5,
-     "score": 150.0
+     "lift": 1.08,
+     "score": 108.0
     },
     {
-     "confidence": 1.5,
-     "ending": "40",
-     "lift": 1.5,
-     "score": 149.9
+     "confidence": 1.08,
+     "ending": "16",
+     "lift": 1.08,
+     "score": 107.8
     },
     {
-     "confidence": 1.43,
-     "ending": "44",
-     "lift": 1.43,
-     "score": 142.5
+     "confidence": 1.08,
+     "ending": "18",
+     "lift": 1.08,
+     "score": 107.8
     },
     {
-     "confidence": 1.41,
-     "ending": "49",
-     "lift": 1.41,
-     "score": 141.0
+     "confidence": 1.07,
+     "ending": "65",
+     "lift": 1.07,
+     "score": 106.7
     },
     {
-     "confidence": 1.4,
-     "ending": "41",
-     "lift": 1.4,
-     "score": 139.9
+     "confidence": 1.07,
+     "ending": "55",
+     "lift": 1.07,
+     "score": 106.7
     },
     {
-     "confidence": 1.4,
-     "ending": "47",
-     "lift": 1.4,
-     "score": 139.8
+     "confidence": 1.06,
+     "ending": "17",
+     "lift": 1.06,
+     "score": 106.3
     },
     {
-     "confidence": 1.37,
-     "ending": "46",
-     "lift": 1.37,
-     "score": 137.5
-    },
-    {
-     "confidence": 1.27,
-     "ending": "48",
-     "lift": 1.27,
-     "score": 127.3
+     "confidence": 1.06,
+     "ending": "90",
+     "lift": 1.06,
+     "score": 106.2
     }
    ],
    "recommendations": [
@@ -1779,64 +1779,64 @@
    "backtest": null,
    "ml_recommendations": [
     {
-     "confidence": 1.42,
-     "ending": "91",
-     "lift": 1.42,
-     "score": 142.2
+     "confidence": 1.15,
+     "ending": "73",
+     "lift": 1.15,
+     "score": 115.5
     },
     {
-     "confidence": 1.29,
-     "ending": "94",
-     "lift": 1.29,
-     "score": 129.4
+     "confidence": 1.14,
+     "ending": "72",
+     "lift": 1.14,
+     "score": 114.1
     },
     {
-     "confidence": 1.29,
-     "ending": "90",
-     "lift": 1.29,
-     "score": 129.3
+     "confidence": 1.13,
+     "ending": "75",
+     "lift": 1.13,
+     "score": 112.8
     },
     {
-     "confidence": 1.28,
-     "ending": "98",
-     "lift": 1.28,
-     "score": 127.7
+     "confidence": 1.13,
+     "ending": "79",
+     "lift": 1.13,
+     "score": 112.7
     },
     {
-     "confidence": 1.27,
-     "ending": "92",
-     "lift": 1.27,
-     "score": 127.4
+     "confidence": 1.11,
+     "ending": "77",
+     "lift": 1.11,
+     "score": 111.0
     },
     {
-     "confidence": 1.25,
-     "ending": "95",
-     "lift": 1.25,
-     "score": 125.3
+     "confidence": 1.1,
+     "ending": "78",
+     "lift": 1.1,
+     "score": 110.1
     },
     {
-     "confidence": 1.24,
+     "confidence": 1.09,
+     "ending": "70",
+     "lift": 1.09,
+     "score": 108.7
+    },
+    {
+     "confidence": 1.08,
+     "ending": "76",
+     "lift": 1.08,
+     "score": 108.2
+    },
+    {
+     "confidence": 1.07,
      "ending": "71",
-     "lift": 1.24,
-     "score": 123.7
+     "lift": 1.07,
+     "score": 106.8
     },
     {
-     "confidence": 1.21,
-     "ending": "99",
-     "lift": 1.21,
-     "score": 120.5
-    },
-    {
-     "confidence": 1.19,
-     "ending": "41",
-     "lift": 1.19,
-     "score": 118.7
-    },
-    {
-     "confidence": 1.16,
-     "ending": "31",
-     "lift": 1.16,
-     "score": 116.2
+     "confidence": 1.06,
+     "ending": "43",
+     "lift": 1.06,
+     "score": 106.1
     }
    ],
    "recommendations": [
@@ -1907,64 +1907,64 @@
    "backtest": null,
    "ml_recommendations": [
     {
-     "confidence": 1.2,
-     "ending": "78",
-     "lift": 1.2,
-     "score": 120.0
-    },
-    {
-     "confidence": 1.2,
-     "ending": "88",
-     "lift": 1.2,
-     "score": 119.5
-    },
-    {
-     "confidence": 1.19,
-     "ending": "98",
-     "lift": 1.19,
-     "score": 119.4
-    },
-    {
-     "confidence": 1.17,
-     "ending": "58",
-     "lift": 1.17,
-     "score": 116.8
-    },
-    {
-     "confidence": 1.17,
-     "ending": "48",
-     "lift": 1.17,
-     "score": 116.6
-    },
-    {
-     "confidence": 1.16,
-     "ending": "28",
-     "lift": 1.16,
-     "score": 115.7
-    },
-    {
-     "confidence": 1.15,
-     "ending": "38",
-     "lift": 1.15,
-     "score": 114.8
-    },
-    {
      "confidence": 1.14,
-     "ending": "70",
+     "ending": "62",
      "lift": 1.14,
-     "score": 114.2
+     "score": 114.4
     },
     {
-     "confidence": 1.14,
-     "ending": "68",
-     "lift": 1.14,
-     "score": 114.0
+     "confidence": 1.12,
+     "ending": "32",
+     "lift": 1.12,
+     "score": 111.8
     },
     {
-     "confidence": 1.14,
-     "ending": "80",
-     "lift": 1.14,
-     "score": 113.8
+     "confidence": 1.11,
+     "ending": "67",
+     "lift": 1.11,
+     "score": 110.7
+    },
+    {
+     "confidence": 1.11,
+     "ending": "92",
+     "lift": 1.11,
+     "score": 110.5
+    },
+    {
+     "confidence": 1.1,
+     "ending": "12",
+     "lift": 1.1,
+     "score": 109.5
+    },
+    {
+     "confidence": 1.09,
+     "ending": "72",
+     "lift": 1.09,
+     "score": 109.4
+    },
+    {
+     "confidence": 1.09,
+     "ending": "61",
+     "lift": 1.09,
+     "score": 108.6
+    },
+    {
+     "confidence": 1.08,
+     "ending": "37",
+     "lift": 1.08,
+     "score": 108.2
+    },
+    {
+     "confidence": 1.07,
+     "ending": "60",
+     "lift": 1.07,
+     "score": 107.4
+    },
+    {
+     "confidence": 1.07,
+     "ending": "97",
+     "lift": 1.07,
+     "score": 107.0
     }
    ],
    "recommendations": [
@@ -2035,64 +2035,64 @@
    "backtest": null,
    "ml_recommendations": [
     {
-     "confidence": 1.51,
-     "ending": "43",
-     "lift": 1.51,
-     "score": 151.2
+     "confidence": 1.13,
+     "ending": "40",
+     "lift": 1.13,
+     "score": 113.2
     },
     {
-     "confidence": 1.5,
-     "ending": "45",
-     "lift": 1.5,
-     "score": 150.1
+     "confidence": 1.13,
+     "ending": "44",
+     "lift": 1.13,
+     "score": 113.1
     },
     {
-     "confidence": 1.45,
-     "ending": "48",
-     "lift": 1.45,
-     "score": 145.2
-    },
-    {
-     "confidence": 1.3,
-     "ending": "53",
-     "lift": 1.3,
-     "score": 130.0
-    },
-    {
-     "confidence": 1.29,
-     "ending": "55",
-     "lift": 1.29,
-     "score": 129.1
-    },
-    {
-     "confidence": 1.28,
-     "ending": "83",
-     "lift": 1.28,
-     "score": 128.3
-    },
-    {
-     "confidence": 1.27,
-     "ending": "85",
-     "lift": 1.27,
-     "score": 127.4
-    },
-    {
-     "confidence": 1.26,
+     "confidence": 1.12,
      "ending": "49",
-     "lift": 1.26,
-     "score": 125.5
+     "lift": 1.12,
+     "score": 112.4
     },
     {
-     "confidence": 1.25,
-     "ending": "58",
-     "lift": 1.25,
-     "score": 124.9
+     "confidence": 1.1,
+     "ending": "43",
+     "lift": 1.1,
+     "score": 110.2
     },
     {
-     "confidence": 1.23,
-     "ending": "88",
-     "lift": 1.23,
-     "score": 123.3
+     "confidence": 1.09,
+     "ending": "60",
+     "lift": 1.09,
+     "score": 109.2
+    },
+    {
+     "confidence": 1.09,
+     "ending": "64",
+     "lift": 1.09,
+     "score": 109.2
+    },
+    {
+     "confidence": 1.09,
+     "ending": "69",
+     "lift": 1.09,
+     "score": 108.5
+    },
+    {
+     "confidence": 1.08,
+     "ending": "80",
+     "lift": 1.08,
+     "score": 107.7
+    },
+    {
+     "confidence": 1.08,
+     "ending": "84",
+     "lift": 1.08,
+     "score": 107.7
+    },
+    {
+     "confidence": 1.07,
+     "ending": "41",
+     "lift": 1.07,
+     "score": 107.1
     }
    ],
    "recommendations": [
@@ -2514,180 +2514,180 @@
  ],
  "ml_endings": [
   {
-   "confidence": 1.35,
-   "ending": "24",
-   "lift": 1.35,
-   "score": 135.4
+   "confidence": 1.09,
+   "ending": "91",
+   "lift": 1.09,
+   "score": 109.5
   },
   {
-   "confidence": 1.32,
-   "ending": "23",
-   "lift": 1.32,
-   "score": 131.7
+   "confidence": 1.09,
+   "ending": "81",
+   "lift": 1.09,
+   "score": 109.1
   },
   {
-   "confidence": 1.25,
-   "ending": "29",
-   "lift": 1.25,
-   "score": 124.5
+   "confidence": 1.09,
+   "ending": "41",
+   "lift": 1.09,
+   "score": 108.8
   },
   {
-   "confidence": 1.23,
-   "ending": "14",
-   "lift": 1.23,
-   "score": 123.3
+   "confidence": 1.07,
+   "ending": "11",
+   "lift": 1.07,
+   "score": 107.0
   },
   {
-   "confidence": 1.2,
-   "ending": "28",
-   "lift": 1.2,
-   "score": 120.4
+   "confidence": 1.07,
+   "ending": "31",
+   "lift": 1.07,
+   "score": 106.9
   },
   {
-   "confidence": 1.2,
-   "ending": "13",
-   "lift": 1.2,
-   "score": 119.9
+   "confidence": 1.06,
+   "ending": "21",
+   "lift": 1.06,
+   "score": 106.5
   },
   {
-   "confidence": 1.19,
-   "ending": "84",
-   "lift": 1.19,
-   "score": 119.5
+   "confidence": 1.06,
+   "ending": "99",
+   "lift": 1.06,
+   "score": 105.9
   },
   {
-   "confidence": 1.17,
-   "ending": "20",
-   "lift": 1.17,
-   "score": 117.2
+   "confidence": 1.06,
+   "ending": "89",
+   "lift": 1.06,
+   "score": 105.5
   },
   {
-   "confidence": 1.16,
-   "ending": "83",
-   "lift": 1.16,
-   "score": 116.2
+   "confidence": 1.05,
+   "ending": "49",
+   "lift": 1.05,
+   "score": 105.3
   },
   {
-   "confidence": 1.16,
-   "ending": "25",
-   "lift": 1.16,
-   "score": 115.8
+   "confidence": 1.05,
+   "ending": "01",
+   "lift": 1.05,
+   "score": 105.3
   }
  ],
  "ml_info": {
   "model_type": "HistGradientBoosting (4 classifiers)",
   "train_date": "2026-01-15 12:00",
-  "train_samples": 1750,
+  "train_samples": 9795,
   "trained": true
  },
  "ml_prizes": {
   "primero": [
    {
-    "confidence": 0.9,
-    "number": "5139",
-    "score": 333.0
-   },
-   {
-    "confidence": 1.7,
-    "number": "2223",
-    "score": 204.8
-   },
-   {
-    "confidence": 1.5,
-    "number": "1924",
-    "score": 198.6
-   },
-   {
-    "confidence": 1.3,
-    "number": "0823",
-    "score": 195.2
+    "confidence": 1.2,
+    "number": "9481",
+    "score": 190.2
    },
    {
     "confidence": 1.2,
-    "number": "0133",
-    "score": 189.5
+    "number": "5491",
+    "score": 189.6
+   },
+   {
+    "confidence": 1.2,
+    "number": "7489",
+    "score": 189.0
+   },
+   {
+    "confidence": 1.1,
+    "number": "3492",
+    "score": 187.1
+   },
+   {
+    "confidence": 1.1,
+    "number": "6118",
+    "score": 186.7
    }
   ],
   "segundo": [
    {
-    "confidence": 1.7,
-    "number": "2224",
-    "score": 56.2
+    "confidence": 1.2,
+    "number": "1449",
+    "score": 40.8
    },
    {
-    "confidence": 1.7,
-    "number": "2223",
-    "score": 54.8
+    "confidence": 1.2,
+    "number": "6481",
+    "score": 40.4
    },
    {
-    "confidence": 1.6,
-    "number": "2724",
-    "score": 54.7
+    "confidence": 1.2,
+    "number": "9481",
+    "score": 40.2
    },
    {
-    "confidence": 1.6,
-    "number": "2229",
-    "score": 52.8
+    "confidence": 1.2,
+    "number": "3491",
+    "score": 39.8
    },
    {
-    "confidence": 1.5,
-    "number": "4623",
-    "score": 50.3
+    "confidence": 1.2,
+    "number": "1409",
+    "score": 39.7
    }
   ],
   "tercero": [
    {
-    "confidence": 1.7,
-    "number": "2224",
-    "score": 56.2
+    "confidence": 1.2,
+    "number": "1449",
+    "score": 40.8
    },
    {
-    "confidence": 1.7,
-    "number": "2223",
-    "score": 54.8
+    "confidence": 1.2,
+    "number": "6481",
+    "score": 40.4
    },
    {
-    "confidence": 1.6,
-    "number": "2724",
-    "score": 54.7
+    "confidence": 1.2,
+    "number": "9481",
+    "score": 40.2
    },
    {
-    "confidence": 1.6,
-    "number": "2229",
-    "score": 52.8
+    "confidence": 1.2,
+    "number": "3491",
+    "score": 39.8
    },
    {
-    "confidence": 1.5,
-    "number": "4623",
-    "score": 50.3
+    "confidence": 1.2,
+    "number": "1409",
+    "score": 39.7
    }
   ]
  },
  "ml_recommendations": [
   {
-   "confidence": 0.9,
-   "number": "5139",
-   "score": 333.0
-  },
-  {
-   "confidence": 1.7,
-   "number": "2223",
-   "score": 204.8
-  },
-  {
-   "confidence": 1.5,
-   "number": "1924",
-   "score": 198.6
-  },
-  {
-   "confidence": 1.3,
-   "number": "0823",
-   "score": 195.2
+   "confidence": 1.2,
+   "number": "9481",
+   "score": 190.2
   },
   {
    "confidence": 1.2,
-   "number": "0133",
-   "score": 189.5
+   "number": "5491",
+   "score": 189.6
+  },
+  {
+   "confidence": 1.2,
+   "number": "7489",
+   "score": 189.0
+  },
+  {
+   "confidence": 1.1,
+   "number": "3492",
+   "score": 187.1
+  },
+  {
+   "confidence": 1.1,
+   "number": "6118",
+   "score": 186.7
   }
  ],
  "monthly_reco": {
@@ -4739,7 +4739,7 @@
   "segundo": {},
   "tercero": {}
  },
- "reco_from": "1995-01-01",
+ "reco_from": "2000-01-01",
  "reco_sorteos": 600,
  "recommendations": [
   {

@@ -39,7 +39,7 @@ describe('Mensual', () => {
     expect(screen.getByLabelText('Mes')).toHaveValue('1')
     expect(screen.getByRole('heading', { name: '¿Enero tiene algo especial?' })).toBeInTheDocument()
     expect(screen.getByText('✔ Ningún dígito se sale de lo normal en enero.')).toBeInTheDocument()
-    expect(screen.getByText('300 sorteos desde 1995')).toBeInTheDocument()
+    expect(screen.getByText('300 sorteos desde 2000')).toBeInTheDocument()
   })
 
   it('al cambiar de mes dice qué dígitos se salen', () => {

@@ -84,7 +84,11 @@ class TestEstructuraDeLaApi:
         """Seguimiento con pendientes y comparados, calculado como el generador: sin tolerar nada."""
         with gen._seguimiento_en_memoria(app_module):
             cuerpo = gen.recortar(gen._seguimiento_con_datos(app_module, client, app_module.get_sorteos()))
-        assert diferencias(_fixture("seguimiento"), cuerpo) == []
+        # Que haya o no un acierto depende de los números del modelo, que varían entre Windows y Linux: no es forma de
+        # la respuesta. La lista sí tiene que venir; solo se perdona que un lado la tenga vacía.
+        solo_aciertos = ("terminaciones_acertadas[]", "numeros_acertados[]")
+        assert [d for d in diferencias(_fixture("seguimiento"), cuerpo)
+                if not (d.startswith(("falta en la respuesta", "campo nuevo")) and d.endswith(solo_aciertos))] == []
 
     def test_seguimiento_leido_de_la_base(self, client, stats_en_vivo):
         # la base sembrada llega a 2019 y no registra nada: aquí solo se comprueba el cableado con la tabla

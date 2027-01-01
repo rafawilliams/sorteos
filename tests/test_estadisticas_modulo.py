@@ -72,6 +72,10 @@ class TestAislamientoModulo:
 
 
 class TestFuncionesDominio:
+    def test_las_recomendaciones_usan_desde_2000(self):
+        draws = [{"fecha": "2000-01-01"}, {"fecha": "1999-12-31"}]
+        assert estadisticas._filter_recent(draws) == [{"fecha": "2000-01-01"}]
+
     def test_calcular_gaps(self):
         res = estadisticas.calcular_gaps(SAMPLE_DRAWS)
         assert res["total_sorteos"] == len(SAMPLE_DRAWS)

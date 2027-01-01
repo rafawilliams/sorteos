@@ -170,9 +170,9 @@ describe('armazón: cabeceras de sección', () => {
     expect(tarjeta.style.marginTop).toBe('28px')
     expect(texto(tarjeta.querySelector('.card-badge'))).toBe('Metodología')
     expect(texto(tarjeta)).toContain('frecuencia de dígitos por posición')
-    expect(texto(tarjeta)).toContain('desde 1995 hasta la fecha')
+    expect(texto(tarjeta)).toContain('desde 2000 hasta la fecha')
     expect(texto(tarjeta)).toContain('⚠ Nota: La lotería es un juego de azar.')
-    expect(Array.from(tarjeta.querySelectorAll('strong')).map((x) => x.textContent)).toEqual(['frecuencia de dígitos por posición', 'pesos de recencia', 'probabilidad exacta', 'desde 1995 hasta la fecha'])
+    expect(Array.from(tarjeta.querySelectorAll('strong')).map((x) => x.textContent)).toEqual(['frecuencia de dígitos por posición', 'pesos de recencia', 'probabilidad exacta', 'desde 2000 hasta la fecha'])
   })
 
   it('Terminaciones: el interruptor ML va a la derecha del título y cambia el modo de toda la app', async () => {

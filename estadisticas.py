@@ -11,7 +11,7 @@ import itertools
 from math import comb
 from collections import Counter, defaultdict
 
-RECO_DATE_FROM = "1995-01-01"  # Recommendations use data from this date onwards
+RECO_DATE_FROM = "2000-01-01"  # Recommendations use data from this date onwards
 
 CAT_LABELS = {
     "dominical": "Dominical",
