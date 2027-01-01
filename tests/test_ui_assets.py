@@ -50,3 +50,34 @@ class TestStyleCSSCompleteness:
         assert '[data-theme="light"]' in css
         assert '[data-theme="light"] .reco-card' in css
         assert '[data-theme="light"] .ball-gold' in css
+
+
+def _lum(hexa: str) -> float:
+    canales = [int(hexa[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+    r, g, b = [v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4 for v in canales]
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _contraste(a: str, b: str) -> float:
+    clara, oscura = sorted((_lum(a), _lum(b)), reverse=True)
+    return (clara + 0.05) / (oscura + 0.05)
+
+
+def test_contraste_en_tema_claro():
+    """Mínimo 4.5:1 (WCAG AA) en los textos que se leían mal en tema claro."""
+    css = _read("static/style.css")
+    bloque = re.search(r'\[data-theme="light"\]\{([^}]*)\}', css).group(1)
+    var = dict(re.findall(r"--([\w-]+):(#[0-9a-f]{6})", bloque))
+
+    def color(selector):
+        valor = re.search(re.escape(f'[data-theme="light"] {selector}') + r"\{[^}]*?(?<![-\w])color:([^;}]+)", css)
+        assert valor, f"falta el color de {selector} en tema claro"
+        nombre = re.fullmatch(r"var\(--([\w-]+)\)", valor.group(1))
+        return var[nombre.group(1)] if nombre else valor.group(1)
+
+    assert _contraste(var["text-muted"], "#ffffff") >= 4.5
+    assert _contraste(var["text-muted"], var["bg-surface"]) >= 4.5      # encabezados de tabla
+    assert _contraste(color(".num-cell"), "#ffffff") >= 4.5
+    assert _contraste(var["accent-green"], "#ebfbf5") >= 4.5            # etiqueta verde: 10 % de #34d399 sobre blanco
+    for extremo in ("#34d399", "#6ee7b7"):                              # degradado de las barras verdes
+        assert _contraste(color(".bar-fill.green"), extremo) >= 4.5
